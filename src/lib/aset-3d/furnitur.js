@@ -40,6 +40,20 @@ registerAsset({id:"meja-makan",cat:"Furnitur",name:"Meja Makan + 4 Kursi",
       chair(g,x, o.d/2+0.32,Math.PI,o.c.accent,o.c.main);
     });
   }});
+registerAsset({id:"meja-bar",cat:"Furnitur",name:"Meja Bar + 2 Bangku",
+  size:[1,1,0.35],dims:"Meja 1 × 0,35 m, tinggi 1 m · 2 bangku",
+  desc:"Meja sempit tinggi dengan dua bangku di satu sisi, menempel di dinding pendek.",
+  usage:"Sarapan di dapur yang tidak muat meja makan.",
+  variants:WOOD_VARIANTS,
+  build:function(g,o){
+    aBox(g,o.w,0.05,o.d,o.c.main,0,0.98,0,0.6);
+    [-1,1].forEach(function(s){
+      aBox(g,0.05,0.96,o.d-0.08,o.c.accent,s*(o.w/2-0.06),0.48,0,0.7);
+      aCyl(g,0.15,0.15,0.05,o.c.accent,s*o.w/4,0.66,o.d/2+0.2,0.8,16);
+      aCyl(g,0.025,0.025,0.64,0x33383d,s*o.w/4,0.32,o.d/2+0.2,0.4,8);
+      aCyl(g,0.13,0.13,0.02,0x33383d,s*o.w/4,0.01,o.d/2+0.2,0.4,16);
+    });
+  }});
 registerAsset({id:"meja-kerja",cat:"Furnitur",name:"Meja Kerja / Belajar + Kursi",
   size:[1.2,0.75,0.6],dims:"Meja 1,2 × 0,6 m · laci + laptop",
   desc:"Meja kerja ramping dengan unit laci, kursi, dan laptop di atasnya. Pas untuk sudut kerja di kamar atau ruang keluarga.",

@@ -47,7 +47,7 @@ function isi(d, root, { views, pintuUtama, hias }) {
 
   /* lantai, dinding, bukaan */
   const { rooms, bukaan: semuaBukaan, perabot } = d.lantai[0];
-  for (const r of rooms) kotak(isiRumah, r.w, 0.08, r.d, ROOM_STYLE[r.type].floor, r.x + r.w / 2, 0.19, F + r.y + r.d / 2);
+  for (const r of rooms) kotak(isiRumah, r.w, 0.08, r.d, d.lantaiWarna ?? ROOM_STYLE[r.type].floor, r.x + r.w / 2, 0.19, F + r.y + r.d / 2);
   kotak(isiRumah, d.bangunan[0] + 0.14, 0.16, d.bangunan[1] + 0.14, 0xbdb6a6, d.bangunan[0] / 2, 0.08, F + d.bangunan[1] / 2);
   const taman = d.lantai[0].luar.filter((z) => z.y >= 0 && z.y < d.bangunan[1]); /* area terbuka di dalam tapak */
   for (const g of garisDinding(rooms).flatMap((x) => pecahDinding(x, taman, d.bangunan))) {
