@@ -28,7 +28,7 @@ export function createAsset(id,opts){
   g.userData.assetId=id;
   def.build(g,{
     w:opts.w||def.size[0],h:opts.h||def.size[1],d:opts.d||def.size[2],
-    c:colors,grille:!!opts.grille,open:opts.open||0
+    c:colors,grille:!!opts.grille,kursi:opts.kursi,open:opts.open||0
   });
   if(opts.open)setAssetOpen(g,opts.open);
   return g;

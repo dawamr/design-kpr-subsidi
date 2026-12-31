@@ -1,13 +1,9 @@
 ---
 import Base from "./Base.astro";
-import PerMode from "../components/PerMode.astro";
-import PemilihMode from "../components/PemilihMode.astro";
 import Ringkasan from "../components/Ringkasan.astro";
 import Denah2D from "../components/Denah2D.astro";
 import { DESIGNS } from "../lib/data/index.js";
-import { lotLabel } from "../lib/format.js";
-import { MODES, unitCount, totalLot, typeLabel } from "../lib/mode.js";
-import { modeNoteText } from "../lib/catatan-mode.js";
+import { tipe, jumlahRumah } from "../lib/rumah.js";
 import { designUrl, TABS } from "../lib/url.js";
 
 const { design: d } = Astro.props;
@@ -23,27 +19,16 @@ const tabNames = { overview: "Overview", "2d": "Denah 2D", "3d": "Model 3D" };
     <div class="detail-head">
       <div>
         <div class="tags">
-          <PerMode>{(mode) => {
-            const t = totalLot(d, mode), c = unitCount(mode);
-            return (
-              <Fragment>
-                <span class="tag">{MODES[mode].label}</span>
-                <span class="tag">Tipe {typeLabel(d, mode)}</span>
-                <span class="tag">{d.style}</span>
-                <span class="tag">Lahan {c === 2 ? "gabungan " : ""}{t[0]}×{t[1]} m</span>
-                {c === 2 && <span class="tag">Per unit {lotLabel(d)} · {d.lot[0]}×{d.lot[1]} m</span>}
-              </Fragment>
-            );
-          }}</PerMode>
+          <span class="tag">Tipe {tipe(d)}</span>
+          {jumlahRumah(d) > 1 && <span class="tag">2 rumah jadi satu</span>}
+          <span class="tag">{d.style}</span>
+          <span class="tag">Lahan {d.lot[0]}×{d.lot[1]} m</span>
         </div>
         <h1>{d.name}</h1>
         <p class="lede" style="margin:0">{d.tagline}</p>
       </div>
       <button class="btn" id="copy-summary">Salin Ringkasan</button>
     </div>
-    <PemilihMode compact>
-      <PerMode>{(mode) => <Fragment set:html={modeNoteText(d, mode)} />}</PerMode>
-    </PemilihMode>
     <nav class="tabs" aria-label="Tampilan desain">
       {TABS.map((tab) => <a href={designUrl(base, d.id, { tab })} data-tab-link data-tab={tab}>{tabNames[tab]}</a>)}
     </nav>
@@ -51,13 +36,13 @@ const tabNames = { overview: "Overview", "2d": "Denah 2D", "3d": "Model 3D" };
       <Ringkasan design={d} />
       <slot name="tambahan" />
     </div>
-    <div data-panel="2d" hidden><Denah2D design={d} /></div>
+    <div data-panel="2d" hidden><Denah2D /></div>
     <div data-panel="3d" hidden></div>
     <div class="pager">
       <a href={designUrl(base, prev.id)}>← {prev.name}</a>
       <a href={designUrl(base, next.id)}>{next.name} →</a>
     </div>
-    <footer>Referensi inspirasi — bukan gambar kerja konstruksi. Estimasi biaya bersifat perkiraan; cek aturan perumahan dan perizinan setempat sebelum renovasi.</footer>
+    <footer>Referensi inspirasi — bukan gambar kerja konstruksi. Cek aturan perumahan dan perizinan setempat sebelum renovasi.</footer>
   </div>
 </Base>
 

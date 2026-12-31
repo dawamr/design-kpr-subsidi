@@ -1,9 +1,0 @@
----
-// Merender isi slot sekali per mode unit; CSS hanya menampilkan mode aktif.
-// Pakai: <PerMode>{(mode) => <p>...</p>}</PerMode>. Jangan pakai id tetap di dalamnya.
-import { MODES } from "../lib/mode.js";
-const variants = await Promise.all(
-  Object.keys(MODES).map(async (m) => [m, await Astro.slots.render("default", [m])]),
-);
----
-{variants.map(([m, html]) => <div data-m={m} set:html={html} />)}
