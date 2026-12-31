@@ -88,7 +88,7 @@ function isi(d, root) {
       const muka = b.datar && (b.di === 0 || b.di === balkon?.d);
       const putar = b.datar ? (muka ? Math.PI : 0) : (b.di === bw ? Math.PI / 2 : -Math.PI / 2);
       const id = b.jenis === "pintu-utama" ? "pintu-kupu-tarung" : b.jenis === "pintu-balkon" ? "pintu-kaca-aluminium" :
-        b.jenis === "pintu" ? SA.innerDoor : b.jenis === "pintu-km" ? SA.bathDoor : b.jenis === "ventilasi" ? "roster" : SA.window;
+        b.jenis === "pintu" ? "pintu-panel-kayu" /* berengsel: pintu geser menembus dinding di sini */ : b.jenis === "pintu-km" ? SA.bathDoor : b.jenis === "ventilasi" ? "roster" : SA.window;
       const a = pasangAset(muka ? penuh : isiLantai, id, b.datar ? b.pos : b.di, LANTAI + bawah + tinggi / 2,
         F + (b.datar ? b.di : b.pos), putar, { w: b.lebar, h: tinggi, variant: id === SA.window ? SA.frameVariant : SA.variant });
       if (b.jenis.startsWith("pintu")) pintu.push(a);
@@ -108,6 +108,11 @@ function isi(d, root) {
         kotak(isiLantai, 0.05, 0.95, 0.05, kayu, x, 0.72, F + 0.06);
     }
   });
+
+  /* balok tepi menutup celah dinding belakang di ruang tangga, dan kanopi pintu utama */
+  for (const r of d.lantai[0].rooms.filter((r) => r.type === "stair"))
+    kotak(tingkat[0], r.w, 0.16, 0.13, bata, r.x + r.w / 2, 3.19, F + bd);
+  kotak(tingkat[0], 2, 0.1, 1, atapM, 3.4, 2.55, F - 0.5);
 
   /* tangga di lantai bawah */
   for (const r of d.lantai[0].rooms.filter((r) => r.type === "stair"))

@@ -11,7 +11,7 @@ const kamarMandiTengah = () => [
 const bawah = {
   nama: "Lantai 1",
   rooms: [
-    R("Ruang Tamu", "living", 0, 0, 4.4, 3.4, "Pintu utama di bawah balkon."),
+    R("Ruang Tamu", "living", 0, 0, 4.4, 3.4, "Pintu utama di bawah kanopi kecil."),
     R("Dapur & Makan", "kitchen", 0, 3.4, 4.4, 2.6, "Pintu ke halaman belakang."),
     R("Ruang Keluarga", "family", 4.4, 0, 4, 3.4, "Menyatu dengan ruang tamu, dekat tangga."),
     R("Tangga", "stair", 4.4, 3.4, 2.2, 2.6, "Tangga U dengan bordes."),
@@ -24,7 +24,7 @@ const bawah = {
     B(true, 0, 10.2, 1.6, "jendela"),
     B(false, 0, 1.7, 1.2, "jendela"), B(false, 0, 4.7, 1.2, "jendela"),
     B(false, 12, 1.8, 1.2, "jendela"), B(false, 12, 5, 0.8, "jendela"),
-    B(true, 6, 3.6, 0.9, "pintu"), B(true, 6, 5.5, 1, "jendela"), B(true, 6, 7.5, 0.6, "ventilasi"),
+    B(true, 6, 3.6, 0.9, "pintu"), B(true, 6, 5.5, 1, "ventilasi"), B(true, 6, 7.5, 0.6, "ventilasi"),
     B(true, 6, 9.2, 0.8, "pintu-km"),
     B(false, 4.4, 1.7, 2.6, "lubang"), B(true, 3.4, 2.2, 3.4, "lubang"), B(true, 3.4, 4.9, 0.9, "lubang"),
     B(true, 3.4, 7.5, 0.75, "pintu-km"), B(false, 8.4, 2.6, 0.9, "pintu"),
@@ -40,7 +40,7 @@ const bawah = {
   /* area luar; y negatif = di depan bangunan */
   luar: [
     { name: "Taman Depan", type: "taman", x: 0, y: -3, w: 2.4, d: 3, note: "Peneduh di depan ruang tamu." },
-    { name: "Teras", type: "teras", x: 2.4, y: -1.4, w: 6, d: 1.4, note: "Teduh di bawah balkon." },
+    { name: "Teras", type: "teras", x: 2.4, y: -1.4, w: 6, d: 1.4, note: "Teras depan dengan kanopi di atas pintu utama." },
     { name: "Jalan Setapak", type: "teras", x: 2.4, y: -3, w: 6, d: 1.6, note: "Dari gerbang ke teras." },
     { name: "Carport", type: "carport", x: 8.4, y: -3, w: 3.6, d: 3, note: "Satu mobil atau dua motor." },
     { name: "Halaman Belakang", type: "belakang", x: 0, y: 6, w: 12, d: 1, note: "Jemuran dan akses area cuci." },
@@ -88,7 +88,7 @@ export default {
   palette: { wall: "#f3efe6", accent: "#b5653f", roof: "#33363a", door: "#8a5a36", trim: "#ffffff" },
   tagline: "Dua kavling jadi satu rumah dua lantai: dua atap pelana mengapit balkon tengah.",
   desc: "Lantai bawah untuk ruang bersama dan kamar orang tua; lantai atas untuk kamar utama, dua kamar anak, dan ruang santai yang membuka ke balkon.",
-  features: ["Kamar orang tua di lantai 1, tanpa naik tangga", "Balkon tengah di atas teras",
+  features: ["Kamar orang tua di lantai 1, tanpa naik tangga", "Balkon tengah yang mundur di antara dua pelana",
     "Tiga kamar mandi, kamar mandi tengah bertumpuk agar pipa sederhana"],
   cocok: "Keluarga tiga generasi yang menggabungkan dua kavling bersebelahan.",
   lantai: [bawah, atas],

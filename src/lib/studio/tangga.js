@@ -5,7 +5,7 @@ export function anakTangga({ x, y, w, d, tinggi, jumlah }) {
   const injak = (d - bordes) / Math.max(n, jumlah - 1 - n);
   const z = (i) => +((tinggi * (i + 1)) / jumlah).toFixed(4);
   const hasil = [];
-  for (let i = 0; i < n; i++) hasil.push({ x, y: y + i * injak, w: lajur, d: injak, z: z(i) });
+  for (let i = 0; i < n; i++) hasil.push({ x, y: y + d - bordes - (n - i) * injak, w: lajur, d: injak, z: z(i) });
   hasil.push({ x, y: y + d - bordes, w, d: bordes, z: z(n) });
   for (let i = n + 1; i < jumlah; i++)
     hasil.push({ x: x + w - lajur, y: y + d - bordes - (i - n) * injak, w: lajur, d: injak, z: z(i) });

@@ -33,3 +33,12 @@ test("tangga U: pijakan naik terus sampai lantai atas dan tetap di dalam kotak",
   });
   assert.equal(a.at(-1).z, 3);
 });
+
+test("tangga U: lajur tersambung ke bordes tanpa celah", () => {
+  const a = anakTangga({ x: 0, y: 0, w: 2.2, d: 2.6, tinggi: 3, jumlah: 16 });
+  const b = a.findIndex((p) => p.w === 2.2);
+  const dekat = (p, q) => assert.ok(Math.abs(p - q) < 1e-6, `${p} != ${q}`);
+  for (let i = 1; i <= b; i++) dekat(a[i - 1].y + a[i - 1].d, a[i].y);
+  dekat(a[b + 1].y + a[b + 1].d, a[b].y);
+  for (let i = b + 2; i < a.length; i++) dekat(a[i].y + a[i].d, a[i - 1].y);
+});

@@ -17,7 +17,7 @@ export function fasad(d, { label } = {}) {
     massa(30, 120) + massa(250, 120) +
     /* tengah: balkon mundur di atas teras */
     kotak(150, 92, 100, 126, "#d9d2c4") + kotak(146, 86, 108, 8, p.roof) +
-    jendela(162, 102, 34, 50) + jendela(212, 108, 28, 30) + pagar + kotak(142, 152, 116, 8, p.roof) +
+    jendela(162, 102, 34, 50) + jendela(212, 108, 28, 30) + pagar + kotak(98, 157, 54, 6, p.roof) +
     jendela(56, 104, 68, 36) + jendela(284, 104, 52, 36) +
     jendela(44, 170, 44, 30) + kotak(108, 166, 34, 52, p.door) + jendela(166, 170, 70, 34) + jendela(284, 170, 52, 30) +
     /* carport kanan, pohon kiri */
