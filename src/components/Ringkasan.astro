@@ -1,7 +1,7 @@
 ---
 import Fasad from "./Fasad.astro";
-import { fmt, lotLabel } from "../lib/format.js";
-import { bedCount, roomCount } from "../lib/rumah.js";
+import { fmt } from "../lib/format.js";
+import { bedCount, roomCount, ruangan, luasBangunan, tipe } from "../lib/rumah.js";
 import { designUrl } from "../lib/url.js";
 const { design: d } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -11,12 +11,12 @@ const swatches = [["Dinding", d.palette.wall], ["Aksen", d.palette.accent], ["At
   <div>
     <figure class="hero-art" style="margin:0">
       <Fasad design={d} />
-      <figcaption><span>Ilustrasi fasad {d.name}</span><span>Atap {d.roof}</span></figcaption>
+      <figcaption><span>Ilustrasi fasad {d.name}</span><span>Atap {d.roofLabel ?? d.roof}</span></figcaption>
     </figure>
     <div class="spec-grid">
-      <div class="spec"><span>TIPE</span><b>{lotLabel(d)}</b></div>
+      <div class="spec"><span>TIPE</span><b>{tipe(d)}</b></div>
       <div class="spec"><span>LAHAN</span><b>{d.lot[0]} × {d.lot[1]} m ({d.lot[0] * d.lot[1]} m²)</b></div>
-      <div class="spec"><span>BANGUNAN</span><b>36 m²</b></div>
+      <div class="spec"><span>BANGUNAN</span><b>{luasBangunan(d)} m²</b></div>
       <div class="spec"><span>KAMAR</span><b>{bedCount(d)} KT · {roomCount(d, "bath")} KM</b></div>
     </div>
     <div class="panel" style="margin-top:18px">
@@ -36,10 +36,10 @@ const swatches = [["Dinding", d.palette.wall], ["Aksen", d.palette.accent], ["At
       <table class="room-table">
         <thead><tr><th>Ruangan</th><th class="r">Ukuran</th><th class="r">Luas</th></tr></thead>
         <tbody>
-          {d.rooms.map((r, i) => (
+          {ruangan(d).map((r, i) => (
             <tr><td><button class="room-link" data-room={i}>{r.name}</button></td><td class="r mono">{fmt(r.w)}×{fmt(r.d)} m</td><td class="r mono">{fmt(r.w * r.d)} m²</td></tr>
           ))}
-          <tr><td><b>Total bangunan</b></td><td class="r mono">6×6 m</td><td class="r mono"><b>36 m²</b></td></tr>
+          <tr><td><b>Total bangunan</b></td><td class="r mono">{(d.bangunan ?? [6, 6]).join("×")} m</td><td class="r mono"><b>{luasBangunan(d)} m²</b></td></tr>
         </tbody>
       </table>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">

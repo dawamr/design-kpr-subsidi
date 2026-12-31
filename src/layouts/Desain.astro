@@ -3,7 +3,7 @@ import Base from "./Base.astro";
 import Ringkasan from "../components/Ringkasan.astro";
 import Denah2D from "../components/Denah2D.astro";
 import { DESIGNS } from "../lib/data/index.js";
-import { lotLabel } from "../lib/format.js";
+import { tipe, jumlahRumah } from "../lib/rumah.js";
 import { designUrl, TABS } from "../lib/url.js";
 
 const { design: d } = Astro.props;
@@ -19,7 +19,8 @@ const tabNames = { overview: "Overview", "2d": "Denah 2D", "3d": "Model 3D" };
     <div class="detail-head">
       <div>
         <div class="tags">
-          <span class="tag">Tipe {lotLabel(d)}</span>
+          <span class="tag">Tipe {tipe(d)}</span>
+          {jumlahRumah(d) > 1 && <span class="tag">2 rumah jadi satu</span>}
           <span class="tag">{d.style}</span>
           <span class="tag">Lahan {d.lot[0]}×{d.lot[1]} m</span>
         </div>

@@ -1,17 +1,17 @@
 ---
 import Fasad from "./Fasad.astro";
-import { lotLabel } from "../lib/format.js";
-import { bedCount, roomCount } from "../lib/rumah.js";
+import { bedCount, roomCount, jumlahRumah, jumlahLantai, luasBangunan, tipe } from "../lib/rumah.js";
 import { designUrl } from "../lib/url.js";
 const { design: d } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const url = (tab) => designUrl(base, d.id, { tab });
 ---
-<article class="card" data-lot={lotLabel(d)} data-style={d.style}
-  data-search={`${d.name} ${d.style} ${lotLabel(d)} ${d.tagline}`.toLowerCase()}>
+<article class="card" data-lot={tipe(d)} data-style={d.style}
+  data-rumah={jumlahRumah(d)} data-lantai={jumlahLantai(d)}
+  data-search={`${d.name} ${d.style} ${tipe(d)} ${d.tagline}`.toLowerCase()}>
   <div class="card-art">
     <a href={url()} tabindex="-1" aria-hidden="true"><Fasad design={d} /></a>
-    <span class="badge">Tipe {lotLabel(d)}</span>
+    <span class="badge">Tipe {tipe(d)}</span>
     <span class="badge style">{d.style}</span>
   </div>
   <div class="card-body">
@@ -21,7 +21,7 @@ const url = (tab) => designUrl(base, d.id, { tab });
       <span>Lahan <b>{d.lot[0]}×{d.lot[1]} m ({d.lot[0] * d.lot[1]} m²)</b></span>
       <span><b>{bedCount(d)}</b> KT</span>
       <span><b>{roomCount(d, "bath")}</b> KM</span>
-      <span>Bangunan <b>36 m²</b></span>
+      <span>Bangunan <b>{luasBangunan(d)} m²</b></span>
     </div>
     <div class="card-actions">
       <a class="btn primary" href={url()}>Lihat Desain</a>

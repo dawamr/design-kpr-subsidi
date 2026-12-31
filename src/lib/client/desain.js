@@ -1,5 +1,6 @@
 import { byId } from "../data/index.js";
-import { fmt, lotLabel } from "../format.js";
+import { fmt } from "../format.js";
+import { ruangan, luasBangunan, tipe } from "../rumah.js";
 import { parseState } from "../url.js";
 import { toast } from "./toast.js";
 import { mount2D } from "./denah-2d.js";
@@ -46,8 +47,8 @@ root.addEventListener("click", (e) => {
 });
 
 document.getElementById("copy-summary").addEventListener("click", () => {
-  const rooms = d.rooms.map((r) => `- ${r.name}: ${fmt(r.w)}×${fmt(r.d)} m (${fmt(r.w * r.d)} m²)`).join("\n");
-  const text = `${d.name} (${d.style}) — tipe ${lotLabel(d)}, lahan ${d.lot[0]}×${d.lot[1]} m, bangunan 36 m²\nRuangan:\n${rooms}` +
+  const rooms = ruangan(d).map((r) => `- ${r.name}: ${fmt(r.w)}×${fmt(r.d)} m (${fmt(r.w * r.d)} m²)`).join("\n");
+  const text = `${d.name} (${d.style}) — tipe ${tipe(d)}, lahan ${d.lot[0]}×${d.lot[1]} m, bangunan ${luasBangunan(d)} m²\nRuangan:\n${rooms}` +
     "\nCatatan: referensi inspirasi, bukan gambar kerja konstruksi.";
   if (!navigator.clipboard?.writeText) return toast("Clipboard tidak tersedia di browser ini.");
   navigator.clipboard.writeText(text).then(

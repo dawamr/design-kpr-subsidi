@@ -65,7 +65,7 @@ h1 .hl2{color:var(--accent)}
 h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.025em;margin:0}
 .section-head p{color:var(--muted);margin:6px 0 0;line-height:1.55;max-width:40em}
 .filters{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;
-  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px}
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:10px}
 @media(max-width:860px){.filters{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.filters{grid-template-columns:1fr}}
 .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px;letter-spacing:.03em}

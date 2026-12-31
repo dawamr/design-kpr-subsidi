@@ -3,11 +3,12 @@ import Base from "../layouts/Base.astro";
 import Fasad from "../components/Fasad.astro";
 import KartuDesain from "../components/KartuDesain.astro";
 import { DESIGNS } from "../lib/data/index.js";
-import { lotLabel } from "../lib/format.js";
+import { tipe } from "../lib/rumah.js";
 
 const base = import.meta.env.BASE_URL;
 const styles = [...new Set(DESIGNS.map((d) => d.style))];
 const featured = DESIGNS[1];
+const lots = [...new Map(DESIGNS.map((d) => [tipe(d), `${tipe(d)} (${d.lot[0]}×${d.lot[1]} m)`]))];
 const how = "<section class=\"section\"><div class=\"section-head\"><div><h2>Cara Memakai Galeri Ini</h2></div></div><div class=\"how\"><article><span class=\"num\">01</span><h3>Samakan tipe lahan</h3><p>Cek sertifikat / denah perumahan Anda: 36/60 berarti bangunan 36 m² di lahan 60 m² (umumnya 6×10 m), 36/72 di lahan 72 m² (6×12 m).</p></article><article><span class=\"num\">02</span><h3>Uji denahnya di 2D</h3><p>Klik tiap ruangan untuk melihat ukuran dan luasnya. Nyalakan furnitur untuk membayangkan kasur, sofa, dan kitchen set benar-benar muat atau tidak.</p></article><article><span class=\"num\">03</span><h3>Rasakan ruangnya di 3D</h3><p>Putar modelnya, sembunyikan atap, dan potong dinding depan untuk melihat interior seperti rumah boneka (dollhouse).</p></article></div><div class=\"note\"><b>Catatan penting:</b> semua desain dan denah di halaman ini adalah <b>referensi inspirasi</b> — <b>bukan gambar kerja konstruksi</b>. Sebelum renovasi, cek aturan perumahan/pengembang dan perizinan setempat (PBG/renovasi), jangan mengubah struktur utama (kolom, balok, dinding penopang) tanpa pendampingan tenaga ahli.</div></section><footer>Galeri Desain Rumah KPR Subsidi — prototype referensi. Ilustrasi fasad, denah, dan model 3D digenerate prosedural dari satu data per desain.</footer>";
 ---
 <Base>
@@ -21,24 +22,28 @@ const how = "<section class=\"section\"><div class=\"section-head\"><div><h2>Car
       <a class="btn" href={base + "panduan/"}>Cara Membaca Denah</a>
     </div>
     <div class="hero-stats">
-      <div><b>{DESIGNS.length} desain</b><span>6 gaya berbeda</span></div>
+      <div><b>{DESIGNS.length} desain</b><span>{styles.length} gaya berbeda</span></div>
       <div><b>36/60 & 36/72</b><span>dua tipe lahan</span></div>
     </div>
   </div>
   <figure class="hero-art" style="margin:0">
     <Fasad design={featured} label={"Ilustrasi fasad " + featured.name} />
-    <figcaption><span><b>{featured.name}</b> · {featured.style}</span><span>Tipe {lotLabel(featured)}</span></figcaption>
+    <figcaption><span><b>{featured.name}</b> · {featured.style}</span><span>Tipe {tipe(featured)}</span></figcaption>
   </figure>
   </div></section>
 
   <section class="section" id="galeri">
     <div class="section-head"><div><h2>Galeri Desain</h2>
-      <p>Saring berdasarkan tipe lahan dan gaya desain.</p>
+      <p>Saring berdasarkan jumlah rumah, jumlah lantai, tipe lahan, dan gaya desain.</p>
     </div></div>
     <div class="filters" role="search">
       <div class="field"><label for="f-q">Cari desain</label><input id="f-q" type="search" placeholder="mis. japandi, tropis, 36/72…"></div>
+      <div class="field"><label for="f-rumah">Jumlah rumah</label><select id="f-rumah">
+        <option value="semua">Semua</option><option value="1">1 rumah</option><option value="2">2 rumah jadi satu</option></select></div>
+      <div class="field"><label for="f-lantai">Jumlah lantai</label><select id="f-lantai">
+        <option value="semua">Semua</option><option value="1">1 lantai</option><option value="2">2 lantai</option></select></div>
       <div class="field"><label for="f-lot">Tipe lahan</label><select id="f-lot">
-        <option value="semua">Semua tipe</option><option value="36/60">36/60 (6×10 m)</option><option value="36/72">36/72 (6×12 m)</option></select></div>
+        <option value="semua">Semua tipe</option>{lots.map(([v, teks]) => <option value={v}>{teks}</option>)}</select></div>
       <div class="field"><label for="f-style">Gaya desain</label><select id="f-style"><option value="semua">Semua gaya</option>
         {styles.map((s) => <option value={s}>{s}</option>)}</select></div>
     </div>
