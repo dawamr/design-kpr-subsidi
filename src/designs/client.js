@@ -9,9 +9,11 @@ import * as kalaModel from "./kala-japandi/model.js";
 import * as senjaModel from "./senja-tropis/model.js";
 import * as batuModel from "./batu-industrial/model.js";
 import * as lumiModel from "./lumi-skandinavia/model.js";
+import * as larasModel from "./laras-klasik/model.js";
 import { mount2D as denahSatu } from "../lib/studio/denah-satu.js";
 
 export const KHUSUS = {
+  "laras-klasik": { mount2D: denahSatu, mount3D: larasModel.mount3D },
   "lumi-skandinavia": { mount2D: denahSatu, mount3D: lumiModel.mount3D },
   "batu-industrial": { mount2D: denahSatu, mount3D: batuModel.mount3D },
   "senja-tropis": { mount2D: denahSatu, mount3D: senjaModel.mount3D },

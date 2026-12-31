@@ -4,7 +4,7 @@ Galeri desain rumah KPR subsidi (tipe 36) untuk inspirasi dan referensi, dibangu
 
 ## Isi
 
-- 6 desain 1 rumah tipe 36: Minimalis, Japandi, Tropis Modern, Industrial, Skandinavia, Klasik Modern (lahan 36/60 dan 36/72). Aruna Minimalis, Kala Japandi, Senja Tropis, Batu Industrial, dan Lumi Skandinavia sudah digambar ulang sebagai desain eksklusif. Selain itu ada Teduh Lebar (2 rumah jadi satu, 1 lantai, 72/120) dan Teras Langit (2 rumah jadi satu, 2 lantai, 138/120) di `src/designs/`. Galeri bisa disaring menurut jumlah rumah, jumlah lantai, tipe lahan, gaya, dan kata kunci.
+- 6 desain 1 rumah tipe 36: Minimalis, Japandi, Tropis Modern, Industrial, Skandinavia, Klasik Modern (lahan 36/60 dan 36/72). Keenamnya sudah digambar ulang sebagai desain eksklusif. Selain itu ada Teduh Lebar (2 rumah jadi satu, 1 lantai, 72/120) dan Teras Langit (2 rumah jadi satu, 2 lantai, 138/120) di `src/designs/`. Galeri bisa disaring menurut jumlah rumah, jumlah lantai, tipe lahan, gaya, dan kata kunci.
 - Halaman per desain: **Overview**, **Denah 2D** (SVG interaktif), dan **Model 3D** (Three.js). Denah dan model digenerate dari satu data yang sama.
 - Katalog **Aset 3D**: 32 aset prosedural dengan preview interaktif dan varian warna.
 

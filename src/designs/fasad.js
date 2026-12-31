@@ -12,4 +12,6 @@ import { fasad as batuIndustrial } from "./batu-industrial/fasad.js";
 
 import { fasad as lumiSkandinavia } from "./lumi-skandinavia/fasad.js";
 
-export const FASAD = { "lumi-skandinavia": lumiSkandinavia, "batu-industrial": batuIndustrial, "senja-tropis": senjaTropis, "kala-japandi": kalaJapandi, "aruna-minimalis": arunaMinimalis, "teduh-lebar": teduhLebar, "teras-langit": terasLangit };
+import { fasad as larasKlasik } from "./laras-klasik/fasad.js";
+
+export const FASAD = { "laras-klasik": larasKlasik, "lumi-skandinavia": lumiSkandinavia, "batu-industrial": batuIndustrial, "senja-tropis": senjaTropis, "kala-japandi": kalaJapandi, "aruna-minimalis": arunaMinimalis, "teduh-lebar": teduhLebar, "teras-langit": terasLangit };

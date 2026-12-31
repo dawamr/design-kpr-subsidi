@@ -3,7 +3,7 @@ import kalaJapandi from "../../designs/kala-japandi/data.js";
 import senjaTropis from "../../designs/senja-tropis/data.js";
 import batuIndustrial from "../../designs/batu-industrial/data.js";
 import lumiSkandinavia from "../../designs/lumi-skandinavia/data.js";
-import larasKlasik from "./laras-klasik.js";
+import larasKlasik from "../../designs/laras-klasik/data.js";
 import teduhLebar from "../../designs/teduh-lebar/data.js";
 import terasLangit from "../../designs/teras-langit/data.js";
 
