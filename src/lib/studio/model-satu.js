@@ -71,7 +71,7 @@ function isi(d, root, { views, pintuUtama, hias }) {
     const putar = b.datar ? (muka ? Math.PI : 0) : (b.di === 0 ? -Math.PI / 2 : b.di === d.bangunan[0] ? Math.PI / 2 : -Math.PI / 2);
     const id = b.aset ?? idBukaan(b.jenis, SA, pintuUtama); /* b.aset/b.balik: pintu khusus di desain */
     const a = pasangAset(muka ? depanPenuh : isiRumah, id, x, LANTAI + bawah + tinggi / 2, z, putar + (b.balik ? Math.PI : 0),
-      { w: b.lebar, h: tinggi, variant: id === SA.window ? SA.frameVariant : SA.variant });
+      { w: b.lebar, h: tinggi, variant: b.varian ?? (id === SA.window ? SA.frameVariant : SA.variant) });
     if (b.jenis.startsWith("pintu")) pintu.push(a);
   }
   for (const p of perabot) {

@@ -14,7 +14,7 @@ export var STYLE_ASSETS={
     bathDoor:"pintu-pvc",variant:2,frameVariant:1,grille:false,sofaVariant:2},
   "Skandinavia":{bedMain:"kasur-platform",bedChild:"kasur-single",window:"jendela-casement",
     windowSide:"jendela-casement",door:"pintu-panel-kayu",innerDoor:"pintu-panel-kayu",
-    bathDoor:"pintu-pvc",variant:1,frameVariant:0,grille:false,sofaVariant:1},
+    bathDoor:"pintu-pvc",variant:0,frameVariant:0,grille:false,sofaVariant:1},
   "Klasik Modern":{bedMain:"dipan-kayu",bedChild:"kasur-queen",window:"jendela-lengkung",
     windowSide:"jendela-casement",door:"pintu-kupu-tarung",innerDoor:"pintu-panel-kayu",
     bathDoor:"pintu-pvc",variant:1,frameVariant:2,grille:true,sofaVariant:1}
