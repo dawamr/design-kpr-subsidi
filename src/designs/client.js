@@ -1,5 +1,10 @@
 /* Penggambar 2D dan 3D khusus per desain eksklusif. */
-import { mount2D } from "./teduh-lebar/denah.js";
-import { mount3D } from "./teduh-lebar/model.js";
+import * as teduhDenah from "./teduh-lebar/denah.js";
+import * as teduhModel from "./teduh-lebar/model.js";
+import * as terasDenah from "./teras-langit/denah.js";
+import * as terasModel from "./teras-langit/model.js";
 
-export const KHUSUS = { "teduh-lebar": { mount2D, mount3D } };
+export const KHUSUS = {
+  "teduh-lebar": { mount2D: teduhDenah.mount2D, mount3D: teduhModel.mount3D },
+  "teras-langit": { mount2D: terasDenah.mount2D, mount3D: terasModel.mount3D },
+};

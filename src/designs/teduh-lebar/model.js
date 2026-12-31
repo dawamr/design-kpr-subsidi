@@ -5,7 +5,7 @@ import { ROOM_STYLE } from "../../lib/data/ruang.js";
 import { setAssetOpen, styleAssets } from "../../lib/aset-3d/index.js";
 import { pasangAset, TINGGI_BUKAAN, SUDUT } from "../../lib/studio/aset.js";
 import { buatPanggung } from "../../lib/studio/panggung.js";
-import { bahan, kotak, dinding } from "../../lib/studio/bangun.js";
+import { bahan, kotak, dinding, lingkungan, pohon } from "../../lib/studio/bangun.js";
 import { garisDinding } from "../../lib/studio/geometri.js";
 import { luasBangunan } from "../../lib/rumah.js";
 
@@ -48,17 +48,7 @@ function isi(d, root) {
   const depanPenuh = grup(), depanPotong = grup(), atap = grup(), furn = grup(), isiRumah = grup();
   const pintu = [];
 
-  /* tanah, jalan, pagar */
-  const tanah = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), bahan(0xa9c493, 1));
-  tanah.rotation.x = -Math.PI / 2;
-  tanah.position.y = -0.03;
-  tanah.receiveShadow = true;
-  scene.add(tanah);
-  kotak(world, lw, 0.06, ld, 0x93b57c, lw / 2, 0, ld / 2);
-  kotak(world, lw + 10, 0.05, 3.2, 0x7d8280, lw / 2, 0, -1.7);
-  kotak(world, lw + 10, 0.07, 0.16, 0xf3e9b8, lw / 2, 0.01, -1.7);
-  for (const x of [0.05, lw - 0.05]) kotak(world, 0.1, 0.75, ld, 0xffffff, x, 0.42, ld / 2);
-  kotak(world, lw, 0.75, 0.1, 0xffffff, lw / 2, 0.42, ld - 0.05);
+  lingkungan(scene, world, d.lot);
 
   /* lantai, dinding, bukaan */
   const { rooms, bukaan: semuaBukaan, perabot, luar: areaLuar } = d.lantai[0];
@@ -114,15 +104,8 @@ function isi(d, root) {
       kotak(world, z.w - 0.12, 0.08, z.d - 0.06, 0x86ad6b, z.x + z.w / 2, 0.04, cz);
     }
   }
-  const pohon = (x, z) => {
-    kotak(world, 0.14, 1.2, 0.14, 0x7a5230, x, 0.6, z);
-    const daun = new THREE.Mesh(new THREE.SphereGeometry(0.75, 18, 14), bahan(0x5d8a4e, 1));
-    daun.position.set(x, 1.75, z);
-    daun.castShadow = true;
-    world.add(daun);
-  };
-  pohon(1.1, 1.2);
-  pohon(3, 0.8);
+  pohon(world, 1.1, 1.2);
+  pohon(world, 3, 0.8);
 
   /* atap pelana rendah, bubungan sejajar jalan */
   const PANJANG = lw + 0.3, SETENGAH = d.bangunan[1] / 2 + 0.55, NAIK = 1.35;

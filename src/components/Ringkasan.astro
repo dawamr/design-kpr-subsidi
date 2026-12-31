@@ -1,7 +1,7 @@
 ---
 import Fasad from "./Fasad.astro";
 import { fmt } from "../lib/format.js";
-import { bedCount, roomCount, ruangan, luasBangunan, tipe } from "../lib/rumah.js";
+import { bedCount, roomCount, ruangan, luasBangunan, tipe, jumlahLantai } from "../lib/rumah.js";
 import { designUrl } from "../lib/url.js";
 const { design: d } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -39,7 +39,7 @@ const swatches = [["Dinding", d.palette.wall], ["Aksen", d.palette.accent], ["At
           {ruangan(d).map((r, i) => (
             <tr><td><button class="room-link" data-room={i}>{r.name}</button></td><td class="r mono">{fmt(r.w)}×{fmt(r.d)} m</td><td class="r mono">{fmt(r.w * r.d)} m²</td></tr>
           ))}
-          <tr><td><b>Total bangunan</b></td><td class="r mono">{(d.bangunan ?? [6, 6]).join("×")} m</td><td class="r mono"><b>{luasBangunan(d)} m²</b></td></tr>
+          <tr><td><b>Total bangunan</b></td><td class="r mono">{(d.bangunan ?? [6, 6]).join("×")} m{jumlahLantai(d) > 1 && ` · ${jumlahLantai(d)} lantai`}</td><td class="r mono"><b>{luasBangunan(d)} m²</b></td></tr>
         </tbody>
       </table>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">

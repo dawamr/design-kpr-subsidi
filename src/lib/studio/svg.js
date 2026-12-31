@@ -9,7 +9,8 @@ export function label({ x, y, w, d, teks, sub }) {
   const tulis = (t, dy, ukuran, tebal) =>
     `<text x="${x + w / 2}" y="${y + d / 2 + dy}" text-anchor="middle" dominant-baseline="middle" font-size="${ukuran}" font-weight="${tebal}" fill="#2c2a22" stroke="#fff" stroke-width="0.05" paint-order="stroke" pointer-events="none">${esc(t)}</text>`;
   const kecil = w < 2.4;
-  return tulis(teks, sub ? -0.14 : 0, kecil ? 0.18 : 0.26, 700) + (sub ? tulis(sub, 0.2, kecil ? 0.16 : 0.2, 500) : "");
+  const muat = +Math.min(kecil ? 0.18 : 0.26, (w * 0.9) / (teks.length * 0.58)).toFixed(3); /* jangan meluber */
+  return tulis(teks, sub ? -0.14 : 0, muat, 700) + (sub ? tulis(sub, 0.2, kecil ? 0.16 : 0.2, 500) : "");
 }
 
 export function dimensi(x1, y1, x2, y2, teks) {
