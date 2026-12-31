@@ -1,10 +1,16 @@
 import { MODES, unitCount } from "../mode.js";
 import { getMode } from "./mode.js";
+import { muat, simpan } from "./simpan.js";
 
 const $ = (id) => document.getElementById(id);
 const cards = [...document.querySelectorAll("#grid .card")];
 
+const FILTER = { q: "f-q", lot: "f-lot", style: "f-style", budget: "f-budget" };
+const awal = muat("filter-galeri", { q: "", lot: "semua", style: "semua", budget: "semua" });
+for (const [k, id] of Object.entries(FILTER)) $(id).value = awal[k];
+
 function update() {
+  simpan("filter-galeri", Object.fromEntries(Object.entries(FILTER).map(([k, id]) => [k, $(id).value])));
   const mode = getMode(), c = unitCount(mode);
   const q = $("f-q").value.toLowerCase(), lot = $("f-lot").value, style = $("f-style").value, budget = $("f-budget").value;
   $("f-budget-suffix").textContent = c === 2 ? " gabungan" : "";

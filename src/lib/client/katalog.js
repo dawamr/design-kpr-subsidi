@@ -4,6 +4,7 @@ import { esc } from "../format.js";
 import { ASSET_REGISTRY, ASSET_ORDER, ASSET_CATEGORIES, createAsset, setAssetOpen } from "../aset-3d/index.js";
 import { designUrl } from "../url.js";
 import { syncModeLinks } from "./mode.js";
+import { muat, simpan } from "./simpan.js";
 
 const BASE = import.meta.env.BASE_URL;
 let cleanup = null;
@@ -205,5 +206,8 @@ function initAssetPreview(def){
   };
 }
 
+assetState = muat("katalog-aset", assetState);
+if (!ASSET_REGISTRY[assetState.selected]) assetState.selected = "kasur-queen";
+window.addEventListener("pagehide", () => simpan("katalog-aset", assetState));
 renderAssets(document.getElementById("katalog"), new URLSearchParams(location.search).get("id"));
 syncModeLinks();
