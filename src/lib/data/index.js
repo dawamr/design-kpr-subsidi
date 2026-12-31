@@ -1,6 +1,6 @@
 import arunaMinimalis from "../../designs/aruna-minimalis/data.js";
 import kalaJapandi from "../../designs/kala-japandi/data.js";
-import senjaTropis from "./senja-tropis.js";
+import senjaTropis from "../../designs/senja-tropis/data.js";
 import batuIndustrial from "./batu-industrial.js";
 import lumiSkandinavia from "./lumi-skandinavia.js";
 import larasKlasik from "./laras-klasik.js";

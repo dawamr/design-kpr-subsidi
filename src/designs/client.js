@@ -6,9 +6,11 @@ import * as terasModel from "./teras-langit/model.js";
 
 import * as arunaModel from "./aruna-minimalis/model.js";
 import * as kalaModel from "./kala-japandi/model.js";
+import * as senjaModel from "./senja-tropis/model.js";
 import { mount2D as denahSatu } from "../lib/studio/denah-satu.js";
 
 export const KHUSUS = {
+  "senja-tropis": { mount2D: denahSatu, mount3D: senjaModel.mount3D },
   "kala-japandi": { mount2D: denahSatu, mount3D: kalaModel.mount3D },
   "aruna-minimalis": { mount2D: denahSatu, mount3D: arunaModel.mount3D },
   "teduh-lebar": { mount2D: teduhDenah.mount2D, mount3D: teduhModel.mount3D },

@@ -6,4 +6,6 @@ import { fasad as arunaMinimalis } from "./aruna-minimalis/fasad.js";
 
 import { fasad as kalaJapandi } from "./kala-japandi/fasad.js";
 
-export const FASAD = { "kala-japandi": kalaJapandi, "aruna-minimalis": arunaMinimalis, "teduh-lebar": teduhLebar, "teras-langit": terasLangit };
+import { fasad as senjaTropis } from "./senja-tropis/fasad.js";
+
+export const FASAD = { "senja-tropis": senjaTropis, "kala-japandi": kalaJapandi, "aruna-minimalis": arunaMinimalis, "teduh-lebar": teduhLebar, "teras-langit": terasLangit };

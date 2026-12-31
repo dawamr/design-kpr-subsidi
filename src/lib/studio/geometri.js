@@ -51,3 +51,15 @@ export function garisDinding(rooms) {
     return gabung.map(([dari, ke]) => ({ datar, di, dari, ke }));
   });
 }
+
+/* Pecah satu garis dinding di tepi taman dalam. luar = dinding keliling atau dinding yang menghadap taman. */
+export function pecahDinding({ datar, di, dari, ke }, taman, [lebar, dalam]) {
+  const keliling = Math.abs(di) < E || Math.abs(di - (datar ? dalam : lebar)) < E;
+  const tepi = taman.filter((t) => Math.abs(di - (datar ? t.y : t.x)) < E || Math.abs(di - (datar ? t.y + t.d : t.x + t.w)) < E)
+    .map((t) => (datar ? [t.x, t.x + t.w] : [t.y, t.y + t.d]));
+  const titik = [...new Set([dari, ke, ...tepi.flat().filter((u) => u > dari + E && u < ke - E)])].sort((a, b) => a - b);
+  return titik.slice(1).map((b, i) => {
+    const a = titik[i];
+    return { datar, di, dari: a, ke: b, luar: keliling || tepi.some(([p, q]) => a >= p - E && b <= q + E) };
+  });
+}

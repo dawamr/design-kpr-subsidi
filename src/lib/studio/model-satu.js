@@ -7,7 +7,7 @@ import { setAssetOpen, styleAssets } from "../aset-3d/index.js";
 import { pasangAset, idBukaan, TINGGI_BUKAAN, SUDUT } from "./aset.js";
 import { buatPanggung } from "./panggung.js";
 import { bahan, kotak, dinding, lingkungan } from "./bangun.js";
-import { garisDinding } from "./geometri.js";
+import { garisDinding, pecahDinding } from "./geometri.js";
 import { luasBangunan } from "../rumah.js";
 
 const BASE = import.meta.env.BASE_URL;
@@ -49,8 +49,9 @@ function isi(d, root, { views, pintuUtama, hias }) {
   const { rooms, bukaan: semuaBukaan, perabot } = d.lantai[0];
   for (const r of rooms) kotak(isiRumah, r.w, 0.08, r.d, ROOM_STYLE[r.type].floor, r.x + r.w / 2, 0.19, F + r.y + r.d / 2);
   kotak(isiRumah, d.bangunan[0] + 0.14, 0.16, d.bangunan[1] + 0.14, 0xbdb6a6, d.bangunan[0] / 2, 0.08, F + d.bangunan[1] / 2);
-  for (const g of garisDinding(rooms)) {
-    const luar = g.datar ? g.di === 0 || g.di === d.bangunan[1] : g.di === 0 || g.di === d.bangunan[0];
+  const taman = d.lantai[0].luar.filter((z) => z.y >= 0 && z.y < d.bangunan[1]); /* area terbuka di dalam tapak */
+  for (const g of garisDinding(rooms).flatMap((x) => pecahDinding(x, taman, d.bangunan))) {
+    const luar = g.luar;
     const muka = g.datar && g.di === 0;
     const titik = (u) => (g.datar ? [u, F + g.di] : [g.di, F + u]);
     const bukaan = semuaBukaan.filter((b) => b.datar === g.datar && b.di === g.di && b.pos > g.dari && b.pos < g.ke)
