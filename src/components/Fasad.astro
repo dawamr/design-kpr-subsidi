@@ -1,0 +1,5 @@
+---
+import { facadeSVG } from "../lib/fasad.js";
+const { design, mode, label, single } = Astro.props;
+---
+<Fragment set:html={facadeSVG(design, mode, { label, single })} />
