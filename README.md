@@ -4,7 +4,7 @@ Galeri desain rumah KPR subsidi (tipe 36) untuk inspirasi dan referensi, dibangu
 
 ## Isi
 
-- 6 desain 1 rumah: Minimalis, Japandi, Tropis Modern, Industrial, Skandinavia, Klasik Modern (lahan 36/60 dan 36/72), plus desain eksklusif Teduh Lebar (2 rumah jadi satu, 1 lantai, 72/120) dan Teras Langit (2 rumah jadi satu, 2 lantai, 138/120) di `src/designs/`. Galeri bisa disaring menurut jumlah rumah, jumlah lantai, tipe lahan, gaya, dan kata kunci.
+- 6 desain 1 rumah tipe 36: Minimalis, Japandi, Tropis Modern, Industrial, Skandinavia, Klasik Modern (lahan 36/60 dan 36/72). Aruna Minimalis sudah digambar ulang sebagai desain eksklusif. Selain itu ada Teduh Lebar (2 rumah jadi satu, 1 lantai, 72/120) dan Teras Langit (2 rumah jadi satu, 2 lantai, 138/120) di `src/designs/`. Galeri bisa disaring menurut jumlah rumah, jumlah lantai, tipe lahan, gaya, dan kata kunci.
 - Halaman per desain: **Overview**, **Denah 2D** (SVG interaktif), dan **Model 3D** (Three.js). Denah dan model digenerate dari satu data yang sama.
 - Katalog **Aset 3D**: 31 aset prosedural dengan preview interaktif dan varian warna.
 
@@ -28,7 +28,9 @@ Lalu buka alamat yang ditampilkan, di bawah path `/design-kpr-subsidi/`. Perinta
 src/pages/             satu berkas per halaman; desain/<id>.astro per desain
 src/layouts/           Base (topbar) dan Desain (kerangka halaman desain)
 src/components/        kartu, fasad, ringkasan, denah
-src/lib/data/          satu berkas data per desain + index.js (urutan)
+src/lib/data/          data desain lama + index.js (urutan)
+src/designs/           desain eksklusif: data, model 3D, fasad per desain
+src/lib/studio/        alat gambar bersama untuk desain eksklusif (denah dan model satu lantai)
 src/lib/               URL, fasad SVG, helper
 src/lib/client/        JavaScript browser: tab, denah 2D, model 3D, filter, katalog
 src/lib/aset-3d/       library aset 3D
