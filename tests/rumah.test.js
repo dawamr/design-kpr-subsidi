@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DESIGNS, byId } from "../src/lib/data/index.js";
 import { bedCount, roomCount, jumlahRumah, jumlahLantai, luasBangunan, tipe } from "../src/lib/rumah.js";
-import { lotLabel } from "../src/lib/format.js";
 import { R } from "../src/lib/data/ruang.js";
 
 test("delapan desain dengan urutan tetap", () => {
@@ -31,5 +30,5 @@ test("helper untuk desain 2 rumah dan berlantai", () => {
   assert.equal(bedCount(d), 1);
 });
 test("tipe desain lama tidak berubah", () => {
-  for (const d of DESIGNS.slice(0, 6)) assert.equal(tipe(d), lotLabel(d), d.id);
+  for (const d of DESIGNS.slice(0, 6)) assert.equal(tipe(d), "36/" + d.lot[0] * d.lot[1], d.id);
 });

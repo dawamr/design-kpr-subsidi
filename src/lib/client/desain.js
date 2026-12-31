@@ -3,15 +3,13 @@ import { fmt } from "../format.js";
 import { ruangan, luasBangunan, tipe } from "../rumah.js";
 import { parseState } from "../url.js";
 import { toast } from "./toast.js";
-import { mount2D } from "./denah-2d.js";
-import { mount3D } from "./model-3d.js";
 import { KHUSUS } from "../../designs/client.js";
 
 const root = document.getElementById("desain");
 const d = byId(root.dataset.id);
 const panels = [...root.querySelectorAll("[data-panel]")];
-const khusus = KHUSUS[d.id];
-const mounts = { "2d": khusus?.mount2D ?? mount2D, "3d": khusus?.mount3D ?? mount3D };
+const { mount2D, mount3D } = KHUSUS[d.id];
+const mounts = { "2d": mount2D, "3d": mount3D };
 let cleanup = null;
 
 function show() {
