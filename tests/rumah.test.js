@@ -5,9 +5,9 @@ import { bedCount, roomCount, jumlahRumah, jumlahLantai, luasBangunan, tipe } fr
 import { lotLabel } from "../src/lib/format.js";
 import { R } from "../src/lib/data/ruang.js";
 
-test("enam desain dengan urutan tetap", () => {
+test("tujuh desain dengan urutan tetap", () => {
   assert.deepEqual(DESIGNS.map((d) => d.id), ["aruna-minimalis", "kala-japandi", "senja-tropis",
-    "batu-industrial", "lumi-skandinavia", "laras-klasik"]);
+    "batu-industrial", "lumi-skandinavia", "laras-klasik", "teduh-lebar"]);
   assert.equal(byId("tidak-ada"), null);
 });
 test("jumlah kamar satu rumah", () => {

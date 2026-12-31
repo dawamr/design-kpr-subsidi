@@ -1,5 +1,6 @@
 ---
 import { facadeSVG } from "../lib/fasad.js";
+import { FASAD } from "../designs/fasad.js";
 const { design, label } = Astro.props;
 ---
-<Fragment set:html={facadeSVG(design, { label })} />
+<Fragment set:html={(FASAD[design.id] ?? facadeSVG)(design, { label })} />

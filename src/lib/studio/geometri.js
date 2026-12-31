@@ -26,3 +26,28 @@ export function potongDinding(panjang, tinggi, bukaan = []) {
   if (panjang > u + E) hasil.push({ u0: u, u1: panjang, v0: 0, v1: tinggi });
   return hasil;
 }
+
+/* Garis dinding dari tepi semua ruangan; tepi yang segaris dan bersambung digabung. */
+export function garisDinding(rooms) {
+  const garis = new Map();
+  const tambah = (datar, di, dari, ke) => {
+    const k = (datar ? "h" : "v") + di.toFixed(2);
+    if (!garis.has(k)) garis.set(k, { datar, di: +di.toFixed(2), ruas: [] });
+    garis.get(k).ruas.push([+dari.toFixed(2), +ke.toFixed(2)]);
+  };
+  for (const r of rooms) {
+    tambah(true, r.y, r.x, r.x + r.w);
+    tambah(true, r.y + r.d, r.x, r.x + r.w);
+    tambah(false, r.x, r.y, r.y + r.d);
+    tambah(false, r.x + r.w, r.y, r.y + r.d);
+  }
+  return [...garis.values()].flatMap(({ datar, di, ruas }) => {
+    const gabung = [];
+    for (const [a, b] of ruas.sort((p, q) => p[0] - q[0])) {
+      const akhir = gabung.at(-1);
+      if (akhir && a <= akhir[1] + E) akhir[1] = Math.max(akhir[1], b);
+      else gabung.push([a, b]);
+    }
+    return gabung.map(([dari, ke]) => ({ datar, di, dari, ke }));
+  });
+}
