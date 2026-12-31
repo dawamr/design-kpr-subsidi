@@ -6,8 +6,6 @@ export default {
   desc:"Fasad menghadap jalan dibuat bernafas: jendela besar, roster bata, dan taman depan yang tidak ditutup beton semua. Di dalam, dapur dan area cuci sejajar di belakang.",
   roof:"limas", carport:"kiri",
   palette:{wall:"#f7efe2",accent:"#b5651d",roof:"#6e3b2a",door:"#7a4a2b",trim:"#fffaf0"},
-  budget:[60,95],
-  budgetItems:[["Roster + fasad bata ekspos",18],["Jendela aluminium besar",16],["Kanopi + carport batu alam",14],["Kitchen set + meja island mini",18],["Taman tropis + pagar",11]],
   features:["Roster membantu sirkulasi udara tanpa membuka jendela lebar-lebar","Taman depan dipertahankan, rumah tidak terasa pengap","Atap limas tinggi: plafon bisa lebih tinggi, ruangan lebih adem"],
   cocok:"Lahan menghadap barat / terasa panas, dan yang suka tanaman di rumah.",
   rooms:[

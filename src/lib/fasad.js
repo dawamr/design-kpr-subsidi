@@ -1,29 +1,7 @@
 import { esc } from "./format.js";
 
 let svgUid = 0;
-function nestedFacade(d,x,y,w,h){
-  return facadeSVG(d,"1",{single:true}).replace('<svg viewBox',
-    '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox');
-}
-function unitTag(x,y,text){
-  return '<g><rect x="'+x+'" y="'+y+'" width="62" height="22" rx="11" fill="rgba(18,36,26,.86)"/>'+
-    '<text x="'+(x+31)+'" y="'+(y+15)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">'+text+'</text></g>';
-}
-export function facadeSVG(d, mode, { label, single } = {}) {
-  if(!single&&mode==="samping"){
-    return '<svg viewBox="0 0 800 260" role="img" aria-label="'+esc(label||("Ilustrasi fasad dua rumah sampingan "+d.name))+'">'+
-      nestedFacade(d,0,0,400,260)+nestedFacade(d,400,0,400,260)+
-      '<line x1="400" y1="30" x2="400" y2="244" stroke="rgba(18,36,26,.35)" stroke-width="3" stroke-dasharray="7 6"/>'+
-      unitTag(14,228,"Unit A")+unitTag(414,228,"Unit B")+'</svg>';
-  }
-  if(!single&&mode==="depanbelakang"){
-    return '<svg viewBox="0 0 400 310" role="img" aria-label="'+esc(label||("Ilustrasi dua rumah depan-belakang "+d.name))+'">'+
-      nestedFacade(d,118,0,264,172)+
-      '<polygon points="34,310 118,150 142,150 78,310" fill="#d8d2c4" stroke="#a9a294" stroke-width="2"/>'+
-      nestedFacade(d,58,128,342,182)+
-      unitTag(322,98,"Unit B")+unitTag(14,272,"Unit A")+
-      '<text x="82" y="232" font-size="11" font-weight="700" fill="#5b5546" transform="rotate(-74 82 232)">koridor akses</text></svg>';
-  }
+export function facadeSVG(d, { label } = {}) {
   svgUid++;var u="g"+svgUid,p=d.palette;
   var roof="";
   if(d.roof==="limas"){

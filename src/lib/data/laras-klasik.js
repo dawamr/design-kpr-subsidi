@@ -6,8 +6,6 @@ export default {
   desc:"Untuk yang suka tampilan rumah 'jadi': fasad simetris, teras berpilar, dan di dalam ada ruang makan terpisah dari dapur. Halaman belakang 2 m untuk pengembangan dapur basah kelak.",
   roof:"limas", carport:"kanan",
   palette:{wall:"#f3e9d7",accent:"#8a6b4a",roof:"#5d4037",door:"#6d4c2f",trim:"#ffffff"},
-  budget:[55,85],
-  budgetItems:[["Pilar + lis profil fasad",16],["Kanopi carport + pagar klasik",13],["Kitchen set panel klasik",17],["Interior: plafon & lampu gantung",12],["Taman + batu alam teras",10]],
   features:["Fasad simetris berpilar, kesan mapan dan rapi","Ruang makan khusus, tidak menyatu dengan dapur","Halaman belakang siap dikembangkan jadi dapur basah"],
   cocok:"Keluarga yang sering menerima tamu dan suka tampilan formal.",
   rooms:[

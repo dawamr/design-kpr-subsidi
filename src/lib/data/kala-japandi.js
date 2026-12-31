@@ -6,8 +6,6 @@ export default {
   desc:"Lahan 72 memberi napas: carport lebih panjang dan halaman belakang 2 m bisa jadi taman kecil atau area cuci jemur tertutup.",
   roof:"pelana", carport:"kanan",
   palette:{wall:"#faf6ee",accent:"#c8a87e",roof:"#4a4238",door:"#a97c50",trim:"#ffffff"},
-  budget:[45,75],
-  budgetItems:[["Panel kayu fasad + cat",12],["Kanopi + deck carport",11],["Kitchen set kayu terang",16],["Interior: vinyl & lighting",14],["Taman belakang + pagar",9]],
   features:["Open plan tamu–keluarga terasa jauh lebih luas dari 36 m²","Area cuci terpisah di belakang, tidak makan dapur","Palet kayu terang + putih, minim dekorasi"],
   cocok:"Yang suka interior terang dan sering kumpul keluarga di satu ruang besar.",
   rooms:[

@@ -1,6 +1,59 @@
 ---
-import PerMode from "./PerMode.astro";
-import { ringkasanHTML } from "../lib/ringkasan.js";
-const { design } = Astro.props;
+import Fasad from "./Fasad.astro";
+import { fmt, lotLabel } from "../lib/format.js";
+import { bedCount, roomCount } from "../lib/rumah.js";
+import { designUrl } from "../lib/url.js";
+const { design: d } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const swatches = [["Dinding", d.palette.wall], ["Aksen", d.palette.accent], ["Atap", d.palette.roof], ["Pintu", d.palette.door]];
 ---
-<PerMode>{(mode) => <Fragment set:html={ringkasanHTML(design, mode, import.meta.env.BASE_URL)} />}</PerMode>
+<div class="overview-grid">
+  <div>
+    <figure class="hero-art" style="margin:0">
+      <Fasad design={d} />
+      <figcaption><span>Ilustrasi fasad {d.name}</span><span>Atap {d.roof}</span></figcaption>
+    </figure>
+    <div class="spec-grid">
+      <div class="spec"><span>TIPE</span><b>{lotLabel(d)}</b></div>
+      <div class="spec"><span>LAHAN</span><b>{d.lot[0]} × {d.lot[1]} m ({d.lot[0] * d.lot[1]} m²)</b></div>
+      <div class="spec"><span>BANGUNAN</span><b>36 m²</b></div>
+      <div class="spec"><span>KAMAR</span><b>{bedCount(d)} KT · {roomCount(d, "bath")} KM</b></div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h3 class="block-title">Tentang Desain Ini</h3>
+      <p style="color:var(--muted);line-height:1.65;margin:0 0 14px">{d.desc}</p>
+      <ul class="feat">
+        {d.features.map((f) => (
+          <li><span class="dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 12.5 9.5 18 20 6" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span>{f}</span></li>
+        ))}
+      </ul>
+      <p style="margin:16px 0 0;line-height:1.6"><b>Cocok untuk:</b> <span style="color:var(--muted)">{d.cocok}</span></p>
+    </div>
+  </div>
+  <div>
+    <div class="panel">
+      <h3 class="block-title">Ruangan (klik untuk lihat di denah)</h3>
+      <table class="room-table">
+        <thead><tr><th>Ruangan</th><th class="r">Ukuran</th><th class="r">Luas</th></tr></thead>
+        <tbody>
+          {d.rooms.map((r, i) => (
+            <tr><td><button class="room-link" data-room={i}>{r.name}</button></td><td class="r mono">{fmt(r.w)}×{fmt(r.d)} m</td><td class="r mono">{fmt(r.w * r.d)} m²</td></tr>
+          ))}
+          <tr><td><b>Total bangunan</b></td><td class="r mono">6×6 m</td><td class="r mono"><b>36 m²</b></td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+        <a class="btn primary small" data-tab-link href={designUrl(base, d.id, { tab: "2d" })}>Buka Denah 2D</a>
+        <a class="btn small" data-tab-link href={designUrl(base, d.id, { tab: "3d" })}>Buka Model 3D</a>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h3 class="block-title">Palet Warna Fasad</h3>
+      <div class="swatches">
+        {swatches.map(([nama, warna]) => (
+          <div class="swatch"><i style={`background:${warna}`}></i>{nama}<br /><span class="mono">{warna}</span></div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>

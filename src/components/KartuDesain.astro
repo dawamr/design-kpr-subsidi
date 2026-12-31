@@ -1,49 +1,32 @@
 ---
-import PerMode from "./PerMode.astro";
 import Fasad from "./Fasad.astro";
-import { lotLabel, rp } from "../lib/format.js";
-import { unitCount, totalLot, typeLabel, totalBudget, bedCount, roomCount, budgetBucket } from "../lib/mode.js";
+import { lotLabel } from "../lib/format.js";
+import { bedCount, roomCount } from "../lib/rumah.js";
 import { designUrl } from "../lib/url.js";
 const { design: d } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const url = (mode, tab) => designUrl(base, d.id, { mode, tab });
+const url = (tab) => designUrl(base, d.id, { tab });
 ---
 <article class="card" data-lot={lotLabel(d)} data-style={d.style}
-  data-search={`${d.name} ${d.style} ${lotLabel(d)} ${d.tagline}`.toLowerCase()}
-  data-bucket-1={budgetBucket(d, "1")} data-bucket-samping={budgetBucket(d, "samping")}
-  data-bucket-depanbelakang={budgetBucket(d, "depanbelakang")}>
-  <PerMode>
-    {(mode) => {
-      const t = totalLot(d, mode), b = totalBudget(d, mode), c = unitCount(mode);
-      return (
-        <Fragment>
-          <div class="card-art">
-            <a href={url(mode)} tabindex="-1" aria-hidden="true"><Fasad design={d} mode={mode} /></a>
-            <span class="badge">Tipe {typeLabel(d, mode)}{c === 2 ? " · 2 unit" : ""}</span>
-            <span class="badge style">{d.style}</span>
-          </div>
-          <div class="card-body">
-            <h3><a href={url(mode)}>{d.name}</a></h3>
-            <p class="desc">{d.tagline}</p>
-            <div class="spec-row">
-              <span>Lahan{c === 2 ? " gabungan" : ""} <b>{t[0]}×{t[1]} m ({t[0] * t[1]} m²)</b></span>
-              <span><b>{bedCount(d, mode)}</b> KT</span>
-              <span><b>{roomCount(d, "bath", mode)}</b> KM</span>
-              <span>Bangunan{c === 2 ? " total" : ""} <b>{36 * c} m²</b></span>
-              {c === 2 && <span>Per unit <b>{lotLabel(d)} · {d.lot[0]}×{d.lot[1]} m</b></span>}
-            </div>
-            <div class="budget">
-              <span>Perkiraan renovasi{c === 2 ? " gabungan 2 unit" : ""}*</span>
-              <b>{rp(b[0])}–{rp(b[1])}</b>
-            </div>
-            <div class="card-actions">
-              <a class="btn primary" href={url(mode)}>Lihat Desain</a>
-              <a class="btn" href={url(mode, "2d")}>Denah 2D</a>
-              <a class="btn" href={url(mode, "3d")}>Model 3D</a>
-            </div>
-          </div>
-        </Fragment>
-      );
-    }}
-  </PerMode>
+  data-search={`${d.name} ${d.style} ${lotLabel(d)} ${d.tagline}`.toLowerCase()}>
+  <div class="card-art">
+    <a href={url()} tabindex="-1" aria-hidden="true"><Fasad design={d} /></a>
+    <span class="badge">Tipe {lotLabel(d)}</span>
+    <span class="badge style">{d.style}</span>
+  </div>
+  <div class="card-body">
+    <h3><a href={url()}>{d.name}</a></h3>
+    <p class="desc">{d.tagline}</p>
+    <div class="spec-row">
+      <span>Lahan <b>{d.lot[0]}×{d.lot[1]} m ({d.lot[0] * d.lot[1]} m²)</b></span>
+      <span><b>{bedCount(d)}</b> KT</span>
+      <span><b>{roomCount(d, "bath")}</b> KM</span>
+      <span>Bangunan <b>36 m²</b></span>
+    </div>
+    <div class="card-actions">
+      <a class="btn primary" href={url()}>Lihat Desain</a>
+      <a class="btn" href={url("2d")}>Denah 2D</a>
+      <a class="btn" href={url("3d")}>Model 3D</a>
+    </div>
+  </div>
 </article>

@@ -2,12 +2,10 @@ import { R } from "./ruang.js";
 
 export default {
   id:"lumi-skandinavia", name:"Lumi Skandinavia", style:"Skandinavia", lot:[6,10],
-  tagline:"Putih, kayu muda, atap pelana curam. Terang dan rapi, budget renovasi paling bersahabat.",
+  tagline:"Putih, kayu muda, atap pelana curam. Terang dan rapi.",
   desc:"Mengandalkan cat putih, lantai vinyl motif kayu, dan furnitur ramping. Ruang tamu memanjang membuat rumah terasa dalam, bukan sempit.",
   roof:"pelana", carport:"kiri",
   palette:{wall:"#ffffff",accent:"#d9b98c",roof:"#7a7f84",door:"#c9a876",trim:"#ffffff"},
-  budget:[25,45],
-  budgetItems:[["Cat putih fasad + aksen kayu",7],["Kanopi carport simpel",6],["Kitchen set putih",10],["Lantai vinyl motif kayu",9],["Pagar kayu + taman mini",6]],
   features:["Palet terang membuat 36 m² terasa lebih besar","Atap pelana curam: loteng bisa untuk penyimpanan ringan","Furnitur ramping IKEA-style banyak pilihan murah"],
   cocok:"Budget terbatas tapi ingin hasil terlihat bersih dan terang.",
   rooms:[

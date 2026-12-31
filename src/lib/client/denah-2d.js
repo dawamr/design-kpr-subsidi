@@ -1,8 +1,6 @@
-import { esc, fmt, frontOffset } from "../format.js";
-import { MODES, unitCount, totalLot, typeLabel, unitPlacements } from "../mode.js";
+import { esc, fmt, frontOffset, lotLabel } from "../format.js";
 import { designUrl } from "../url.js";
 import { ROOM_STYLE } from "../data/ruang.js";
-import { syncModeLinks } from "./mode.js";
 import { toast } from "./toast.js";
 
 const BASE = import.meta.env.BASE_URL;
@@ -56,28 +54,19 @@ function furnitureSVG(r,sx,sy,sw,sd){
   }
   return '<g pointer-events="none" opacity="0.9">'+out+'</g>';
 }
-export function corridorZone(d,mode){
-  if(mode!=="depanbelakang")return null;
-  var F=frontOffset(d);
-  var x=d.carport==="kiri"?0:5;
-  return {name:"Koridor Akses ke Unit B",type:"corridor",x:x,y:0,w:1,d:d.lot[1]+F,
-    note:"Jalur ±1 m di sisi "+(d.carport==="kiri"?"kiri":"kanan")+" lahan Unit A, dari jalan sampai halaman depan Unit B. Koridor ini mengambil sebagian carport/taman dan melewati sisi bangunan Unit A, jadi lebar efektif dan privasi kedua unit berkurang — dalam praktiknya perlu penyesuaian denah/pagar dan kesepakatan akses yang jelas, atau kedua unit memang digabung jadi satu kesatuan."};
-}
-function planSVG(d,state,mode){
-  var F=frontOffset(d), t=totalLot(d,mode), lotW=t[0], lotD=t[1];
-  var units=unitPlacements(d,mode);
+function planSVG(d,state){
+  var F=frontOffset(d), lotW=d.lot[0], lotD=d.lot[1];
+  var units=[{ox:0,oy:0}];
   var pad=1.15;
   var vb=[-pad,-pad,lotW+pad*2,lotD+pad*1.7].join(" ");
   function Y(yFromFront,h){return lotD-(yFromFront+h);}
-  function tx(u,x,w){return u.ox+(u.mirror?6-x-w:x);}
-  var out='<svg id="plan-svg" viewBox="'+vb+'" role="img" aria-label="Denah 2D '+esc(d.name)+' konfigurasi '+esc(MODES[mode].label)+' tipe '+typeLabel(d,mode)+'"'+
-    (mode==="depanbelakang"?' style="max-height:92vh"':"")+'>';
-  out+='<defs><pattern id="hatch-corridor" width="0.28" height="0.28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'+
-    '<rect width="0.28" height="0.28" fill="rgba(198,93,46,.16)"/><line x1="0" y1="0" x2="0" y2="0.28" stroke="rgba(198,93,46,.55)" stroke-width="0.07"/></pattern></defs>';
+  function tx(u,x,w){return u.ox+x;}
+  var out='<svg id="plan-svg" viewBox="'+vb+'" role="img" aria-label="Denah 2D '+esc(d.name)+' tipe '+lotLabel(d)+'"'+
+    '>';
   out+='<rect x="0" y="0" width="'+lotW+'" height="'+lotD+'" fill="#eef3e6" stroke="#8aa37c" stroke-width="0.05"/>';
 
   units.forEach(function(u,ui){
-    /* zona luar unit */
+    /* zona luar */
     exteriorZones(d).forEach(function(z,zi){
       var zx=tx(u,z.x,z.w), zy=Y(u.oy+z.y,z.d);
       var sel=state.selected==="u"+ui+"-z"+zi;
@@ -94,7 +83,7 @@ function planSVG(d,state,mode){
         'font-size="0.34" font-weight="700" fill="#44573c" pointer-events="none">'+esc(z.name)+'</text>';
       if(state.dims)out+='<text x="'+(zx+z.w/2)+'" y="'+(zy+z.d/2+0.42)+'" text-anchor="middle" font-size="0.27" fill="#6b7f60" pointer-events="none" font-family="IBM Plex Mono,monospace">'+fmt(z.w)+'×'+fmt(z.d)+' m</text>';
     });
-    /* ruangan unit */
+    /* ruangan */
     d.rooms.forEach(function(r,ri){
       var x=tx(u,r.x,r.w), y=Y(u.oy+F+r.y,r.d);
       var sel=state.selected==="u"+ui+"-r"+ri;
@@ -119,45 +108,15 @@ function planSVG(d,state,mode){
         out+='<text x="'+(x+r.w/2)+'" y="'+(startY+lines.length*lineH+0.06)+'" text-anchor="middle" dominant-baseline="middle" font-size="'+(small?0.22:0.27)+'" fill="#6e6350" pointer-events="none" font-family="IBM Plex Mono,monospace">'+dimText+'</text>';
       }
     });
-    /* pintu masuk unit */
+    /* pintu masuk */
     var living=d.rooms.filter(function(r){return r.type==="living";})[0];
     var doorCx=tx(u,living.x,living.w)+living.w/2;
     var doorX=doorCx-0.45, doorY=Y(u.oy+F,0);
     out+='<rect x="'+doorX+'" y="'+(doorY-0.07)+'" width="0.9" height="0.14" fill="#eef3e6" pointer-events="none"/>';
     out+='<path d="M '+doorX+' '+doorY+' A 0.9 0.9 0 0 1 '+(doorX+0.9)+' '+(doorY-0.9)+'" fill="none" stroke="#8a7a5c" stroke-width="0.03" pointer-events="none"/>';
     out+='<line x1="'+doorX+'" y1="'+doorY+'" x2="'+doorX+'" y2="'+(doorY-0.9)+'" stroke="#8a7a5c" stroke-width="0.045" pointer-events="none"/>';
-    /* batas + label unit */
-    if(units.length>1){
-      out+='<rect x="'+u.ox+'" y="'+Y(u.oy+d.lot[1],0)+'" width="6" height="'+d.lot[1]+
-        '" fill="none" stroke="#175c3a" stroke-width="0.045" stroke-dasharray="0.22 0.14" pointer-events="none"/>';
-    }
   });
 
-  /* dinding bersama (sampingan) */
-  if(mode==="samping"){
-    out+='<line x1="6" y1="'+Y(F+6,0)+'" x2="6" y2="'+Y(F,0)+'" stroke="#3d382c" stroke-width="0.14" pointer-events="none"/>';
-    out+='<text x="6" y="'+(Y(F,0)+0.42)+'" text-anchor="middle" font-size="0.27" font-weight="700" fill="#44573c" pointer-events="none">dinding bersama</text>';
-  }
-  /* koridor akses (depan-belakang) */
-  var corr=corridorZone(d,mode);
-  if(corr){
-    var cy=Y(corr.y,corr.d);
-    var selC=state.selected==="koridor";
-    out+='<rect class="room-shape'+(selC?" selected":"")+'" data-sel="koridor" x="'+corr.x+'" y="'+cy+
-      '" width="'+corr.w+'" height="'+corr.d+'" fill="url(#hatch-corridor)" stroke="#c65d2e" stroke-width="0.05" stroke-dasharray="0.24 0.13"/>';
-    var midY=cy+corr.d/2;
-    out+='<text x="'+(corr.x+0.5)+'" y="'+midY+'" text-anchor="middle" dominant-baseline="middle" font-size="0.3" font-weight="700" fill="#9a4416" pointer-events="none" transform="rotate(-90 '+(corr.x+0.5)+' '+midY+')">KORIDOR AKSES ±1 m KE UNIT B</text>';
-  }
-  /* label unit di pojok depan tiap unit (di atas koridor bila ada) */
-  if(units.length>1){
-    units.forEach(function(u){
-      var lx=u.ox+0.14, ly=Y(u.oy,0)-0.64;
-      var labelW=mode==="depanbelakang"?2.35:1.45;
-      out+='<g pointer-events="none"><rect x="'+lx+'" y="'+ly+'" width="'+labelW+'" height="0.5" rx="0.25" fill="#12241a"/>'+
-        '<text x="'+(lx+labelW/2)+'" y="'+(ly+0.26)+'" text-anchor="middle" dominant-baseline="middle" font-size="0.3" font-weight="700" fill="#ffffff">'+
-        esc(u.label.toUpperCase())+'</text></g>';
-    });
-  }
   /* jalan */
   out+='<rect x="'+(-pad)+'" y="'+(lotD+0.12)+'" width="'+(lotW+pad*2)+'" height="0.62" fill="#9aa09a"/>';
   out+='<text x="'+(lotW/2)+'" y="'+(lotD+0.45)+'" text-anchor="middle" font-size="0.32" font-weight="700" fill="#ffffff" letter-spacing="0.14">J A L A N</text>';
@@ -170,49 +129,35 @@ function planSVG(d,state,mode){
     var dimC="#1d4e5f";
     out+='<g stroke="'+dimC+'" stroke-width="0.035" font-family="IBM Plex Mono,monospace">';
     out+='<line x1="0" y1="-0.62" x2="'+lotW+'" y2="-0.62"/><line x1="0" y1="-0.78" x2="0" y2="-0.46"/><line x1="'+lotW+'" y1="-0.78" x2="'+lotW+'" y2="-0.46"/>';
-    if(mode==="samping")out+='<line x1="6" y1="-0.78" x2="6" y2="-0.46"/>';
     out+='<text x="'+(lotW/2)+'" y="-0.82" text-anchor="middle" font-size="0.34" fill="'+dimC+'" stroke="none" font-weight="600">'+fmt(lotW)+' m</text>';
     out+='<line x1="-0.62" y1="0" x2="-0.62" y2="'+lotD+'"/><line x1="-0.78" y1="0" x2="-0.46" y2="0"/><line x1="-0.78" y1="'+lotD+'" x2="-0.46" y2="'+lotD+'"/>';
-    if(mode==="depanbelakang"){
-      var midSvgY=Y(d.lot[1],0);
-      out+='<line x1="-0.78" y1="'+midSvgY+'" x2="-0.46" y2="'+midSvgY+'"/>';
-    }
     out+='<text x="-0.88" y="'+(lotD/2)+'" text-anchor="middle" font-size="0.34" fill="'+dimC+'" stroke="none" font-weight="600" transform="rotate(-90 -0.88 '+(lotD/2)+')">'+fmt(lotD)+' m</text>';
     out+='</g>';
   }
   out+='</svg>';
   return out;
 }
-export function mount2D(root, d, { mode, ruang }) {
+export function mount2D(root, d, { ruang }) {
   const $ = (id) => root.querySelector("#" + id);
-  var units=unitPlacements(d,mode), zones=exteriorZones(d), corr=corridorZone(d,mode);
+  var zones=exteriorZones(d);
   var state={dims:true,furniture:true,
     selected:(ruang!=null&&d.rooms[ruang])?"u0-r"+ruang:"u0-r0"};
   $("t-dims").setAttribute("aria-pressed", "true");
   $("t-furn").setAttribute("aria-pressed", "true");
   function selectedInfo(){
-    if(state.selected==="koridor")return{obj:corr,tag:"Akses · Unit B"};
-    var m=state.selected.match(/^u(\d+)-([rz])(\d+)$/);
-    var u=units[+m[1]];
-    if(m[2]==="z")return{obj:zones[+m[3]],tag:u.label+" · Area luar"};
-    return{obj:d.rooms[+m[3]],tag:u.label+" · Ruangan"};
+    var m=state.selected.match(/^u0-([rz])(\d+)$/);
+    if(m[1]==="z")return{obj:zones[+m[2]],tag:"Area luar"};
+    return{obj:d.rooms[+m[2]],tag:"Ruangan"};
   }
   function draw(){
-    $("plan-box").innerHTML=planSVG(d,state,mode);
+    $("plan-box").innerHTML=planSVG(d,state);
     var info=selectedInfo(),o=info.obj;
-    var chips=units.map(function(u,ui){
-      return (units.length>1?'<h3 class="block-title" style="margin:14px 0 0;font-size:14px">'+esc(u.label)+'</h3>':"")+
-      '<div class="chips">'+
-      d.rooms.map(function(r,i){
-        var key="u"+ui+"-r"+i;
-        return '<button class="chip" data-sel="'+key+'" aria-pressed="'+(state.selected===key)+'">'+esc(r.name)+'</button>';
-      }).join("")+
-      zones.map(function(z,i){
-        var key="u"+ui+"-z"+i;
-        return '<button class="chip" data-sel="'+key+'" aria-pressed="'+(state.selected===key)+'">'+esc(z.name)+'</button>';
-      }).join("")+'</div>';
-    }).join("")+
-    (corr?'<div class="chips"><button class="chip" data-sel="koridor" aria-pressed="'+(state.selected==="koridor")+'">Koridor Akses ke Unit B</button></div>':"");
+    var chip=function(key,nama){
+      return '<button class="chip" data-sel="'+key+'" aria-pressed="'+(state.selected===key)+'">'+esc(nama)+'</button>';
+    };
+    var chips='<div class="chips">'+
+      d.rooms.map(function(r,i){return chip("u0-r"+i,r.name);}).join("")+
+      zones.map(function(z,i){return chip("u0-z"+i,z.name);}).join("")+'</div>';
     $("room-info").innerHTML=
       '<span class="tag">'+esc(info.tag)+'</span>'+
       '<div class="big">'+esc(o.name)+'</div>'+
@@ -223,7 +168,7 @@ export function mount2D(root, d, { mode, ruang }) {
       '<h3 class="block-title" style="margin-top:18px;font-size:15px">Pilih ruangan / area</h3>'+
       chips+
       '<div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">'+
-      '<a class="btn primary small" data-tab-link href="'+designUrl(BASE,d.id,{mode,tab:"3d"})+'">Lihat di Model 3D</a></div>';
+      '<a class="btn primary small" data-tab-link href="'+designUrl(BASE,d.id,{tab:"3d"})+'">Lihat di Model 3D</a></div>';
     root.querySelectorAll("[data-sel]").forEach(function(el){
       el.addEventListener("click",function(){state.selected=el.getAttribute("data-sel");draw();});
     });
@@ -237,7 +182,7 @@ export function mount2D(root, d, { mode, ruang }) {
     var blob=new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(svg)],
       {type:"image/svg+xml"});
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-    a.download="denah-"+d.id+"-"+mode+".svg";document.body.appendChild(a);a.click();a.remove();
+    a.download="denah-"+d.id+".svg";document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
     toast("Denah SVG diunduh.");
   };

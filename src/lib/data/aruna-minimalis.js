@@ -6,8 +6,6 @@ export default {
   desc:"Cocok sebagai titik awal renovasi bertahap. Fasad bersih dua warna, carport di kiri, dan sisa halaman belakang 1 m untuk jemuran atau dapur basah.",
   roof:"limas", carport:"kiri",
   palette:{wall:"#f5f1e8",accent:"#7d9b76",roof:"#5b4a3f",door:"#8a5a36",trim:"#ffffff"},
-  budget:[18,35],
-  budgetItems:[["Cat fasad + aksen dinding",6],["Kanopi carport baja ringan",7],["Kitchen set sederhana",8],["Pagar + taman depan",5],["Lampu & detail interior",4]],
   features:["Ruang keluarga di tengah, tidak ada lorong terbuang","Dapur memanjang di belakang, dekat area jemur","Fasad dua warna mudah dicat ulang sendiri"],
   cocok:"Keluarga muda 3–4 orang yang renovasi bertahap dari tampilan depan dulu.",
   rooms:[

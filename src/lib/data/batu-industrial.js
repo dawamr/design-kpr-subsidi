@@ -6,8 +6,6 @@ export default {
   desc:"Denah dibalik dari standar: kamar utama di depan kiri, ruang tamu di kanan dekat carport. Cocok kalau ingin fasad beda dari tetangga tanpa bongkar struktur.",
   roof:"miring", carport:"kanan",
   palette:{wall:"#e8e2d8",accent:"#9c4a2f",roof:"#33383d",door:"#2e3236",trim:"#f2ede4"},
-  budget:[35,55],
-  budgetItems:[["Bata ekspos / wall panel fasad",13],["Kanopi besi hollow + spandek",9],["Kitchen set hitam doff",12],["Pagar besi + carport keramik",8],["Lighting industrial",5]],
   features:["Bata ekspos tidak perlu dicat ulang bertahun-tahun","Atap miring satu arah memberi kesan modern tanpa ubah denah","Palet hitam–bata–beton, furnitur kayu tinggal mengikuti"],
   cocok:"Yang ingin tampilan beda dan tidak mau ribet perawatan cat fasad.",
   rooms:[

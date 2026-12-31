@@ -1,16 +1,14 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { esc, fmt, lotLabel, frontOffset } from "../format.js";
-import { MODES, unitCount, totalLot, unitPlacements } from "../mode.js";
 import { ROOM_STYLE } from "../data/ruang.js";
 import { createAsset, setAssetOpen, styleAssets } from "../aset-3d/index.js";
 import { designUrl } from "../url.js";
-import { exteriorZones, corridorZone } from "./denah-2d.js";
+import { exteriorZones } from "./denah-2d.js";
 
 const BASE = import.meta.env.BASE_URL;
 
-export function mount3D(root, d, { mode }) {
-  var t=totalLot(d,mode),c=unitCount(mode);
+export function mount3D(root, d) {
   var inner='<div class="toolbar">'+
     '<button class="btn small" data-view="fasad" aria-pressed="true">Tampak Fasad</button>'+
     '<button class="btn small" data-view="interior" aria-pressed="false">Interior (Dollhouse)</button>'+
@@ -24,25 +22,21 @@ export function mount3D(root, d, { mode }) {
     '<span class="mono" id="door-val">0%</span>'+
     '<a class="btn small" href="'+BASE+'aset/">Katalog Aset 3D</a></div>'+
   '<div class="stage" id="stage"><div class="stage-hint">Seret untuk memutar · cubit / scroll untuk zoom</div>'+
-  '<div class="stage-err" id="stage-err"><div><b>Model 3D tidak dapat dimuat</b><br>Browser/perangkat ini mungkin tidak mendukung WebGL. Denah 2D tetap bisa dipakai untuk melihat tata ruangnya.<br><br><a class="btn" data-tab-link href="'+designUrl(BASE,d.id,{mode,tab:"2d"})+'">Buka Denah 2D</a></div></div></div>'+
-  '<div class="legend"><span>'+MODES[mode].label+'</span><span>Lahan '+(c===2?"gabungan ":"")+t[0]+'×'+t[1]+' m</span><span>Bangunan '+(c===2?"total ":"")+(36*c)+' m²</span>'+
-  (c===2?'<span>Per unit '+lotLabel(d)+' · '+d.lot[0]+'×'+d.lot[1]+' m</span>':"")+
+  '<div class="stage-err" id="stage-err"><div><b>Model 3D tidak dapat dimuat</b><br>Browser/perangkat ini mungkin tidak mendukung WebGL. Denah 2D tetap bisa dipakai untuk melihat tata ruangnya.<br><br><a class="btn" data-tab-link href="'+designUrl(BASE,d.id,{tab:"2d"})+'">Buka Denah 2D</a></div></div></div>'+
+  '<div class="legend"><span>Lahan '+d.lot[0]+'×'+d.lot[1]+' m</span><span>Bangunan 36 m²</span>'+
   '<span>Model prosedural dari data denah yang sama dengan tab 2D</span></div>'+
-  '<div class="panel" style="margin-top:16px"><h3 class="block-title">Ruangan di Model Ini'+(c===2?" (per Unit)":"")+'</h3>'+
+  '<div class="panel" style="margin-top:16px"><h3 class="block-title">Ruangan di Model Ini'+'</h3>'+
   '<div class="chips" style="margin-top:0">'+d.rooms.map(function(r,i){
-    return '<a class="chip" data-tab-link style="text-decoration:none" href="'+designUrl(BASE,d.id,{mode,tab:"2d",ruang:i})+'">'+esc(r.name)+' · '+fmt(r.w)+'×'+fmt(r.d)+' m</a>';
+    return '<a class="chip" data-tab-link style="text-decoration:none" href="'+designUrl(BASE,d.id,{tab:"2d",ruang:i})+'">'+esc(r.name)+' · '+fmt(r.w)+'×'+fmt(r.d)+' m</a>';
   }).join("")+'</div>'+
   '<p style="color:var(--muted);line-height:1.65;font-size:14.5px;margin:14px 0 0">Interior terisi aset reusable dari <a href="'+BASE+'aset/" style="color:var(--primary);font-weight:700">Katalog Aset 3D</a> sesuai fungsi ruangan dan gaya <b>'+esc(d.style)+'</b> — kasur + lemari di kamar, sofa + meja TV di ruang tamu, kitchen set di dapur, kloset + shower + wastafel di kamar mandi. Gunakan toggle <b>Furnitur</b> untuk menyembunyikannya dan slider <b>Buka–Tutup Pintu</b> untuk mengayun semua pintu. Warna lantai tiap ruangan mengikuti denah 2D. Mode <b>Interior</b> menyembunyikan atap dan memotong dinding depan agar tata ruang terbaca seperti rumah boneka. '+
-  (mode==="samping"?"Unit B dicerminkan dari Unit A dan berbagi dinding tengah; sekat antarunit berpotensi dibuka untuk menggabungkan keduanya (cek struktur dan aturan perumahan dulu). ":
-   mode==="depanbelakang"?"Unit B di belakang tidak menghadap jalan; jalur berwarna terakota di sisi lahan adalah koridor akses ±1 m dari jalan ke Unit B. ":
-   "Ganti konfigurasi di atas untuk melihat model dua rumah sampingan atau depan–belakang. ")+
   'Tinggi dinding, jendela, dan atap bersifat ilustratif.</p></div>';
   root.innerHTML = inner;
-  const stop = initThree(d, mode, root);
+  const stop = initThree(d, root);
   return () => { stop(); root.innerHTML = ""; };
 }
 
-function initThree(d,mode,root){
+function initThree(d,root){
   const $ = (id) => root.querySelector("#" + id);
   var stage=$("stage");
   var renderer;
@@ -57,7 +51,7 @@ function initThree(d,mode,root){
   renderer.toneMappingExposure=1.05;
   stage.insertBefore(renderer.domElement,stage.firstChild);
 
-  var t=totalLot(d,mode), TLW=t[0], TLD=t[1], units=unitPlacements(d,mode);
+  var TLW=d.lot[0], TLD=d.lot[1];
   var scene=new THREE.Scene();
   scene.background=new THREE.Color(0xcfe6ee);
   scene.fog=new THREE.Fog(0xcfe6ee,34,72);
@@ -104,22 +98,11 @@ function initThree(d,mode,root){
   box(0.1,0.75,TLD,trimMat,TLW-0.05,0.42,TLD/2);
   box(TLW,0.75,0.1,trimMat,TLW/2,0.42,TLD-0.05);
 
-  /* koridor akses unit belakang */
-  var corr=corridorZone(d,mode);
-  if(corr){
-    box(corr.w,0.1,corr.d,0xd9a37e,corr.x+corr.w/2,0.06,corr.y+corr.d/2);
-    box(0.07,0.12,corr.d,0xb5651d,corr.x+0.04,0.07,corr.y+corr.d/2);
-    box(0.07,0.12,corr.d,0xb5651d,corr.x+corr.w-0.04,0.07,corr.y+corr.d/2);
-  }
-
   var frontGroups=[],roofGroups=[],furnitureGroups=[],doorAssets=[];
   var WALL_H=2.9, PART_H=1.15, T=0.13;
 
-  function buildUnit(u){
+  function buildUnit(){
     var g=new THREE.Group();
-    if(u.mirror){g.scale.x=-1;g.position.x=u.ox+6;}
-    else g.position.x=u.ox;
-    g.position.z=u.oy;
     world.add(g);
     function ubox(w,h,dep,color,x,y,z,parent){return box(w,h,dep,color,x,y,z,parent||g);}
 
@@ -133,7 +116,7 @@ function initThree(d,mode,root){
       }
     });
     var garden=zones.filter(function(z){return z.type==="garden";})[0];
-    if(u.oy===0)ubox(garden.w,0.75,0.1,accentMat,garden.x+garden.w/2,0.42,0.12);
+    ubox(garden.w,0.75,0.1,accentMat,garden.x+garden.w/2,0.42,0.12);
 
     ubox(6.3,0.22,6.3,0xb9b0a0,3,0.11,F+3);
     d.rooms.forEach(function(r){
@@ -197,10 +180,10 @@ function initThree(d,mode,root){
     if(bedFront)windowFront(bedFront.x+bedFront.w/2,1.2);
     if(SA.roster)placeOpening("roster",doorX,2.62,F-0.05,Math.PI,
       {w:0.85,h:0.55,variant:0},frontWalls);
-    /* jendela samping & belakang (sisi dinding bersama dilewati) */
+    /* jendela samping & belakang */
     placeOpening(SA.windowSide,-0.05,1.78,F+1.6,-Math.PI/2,
       {w:1.05,h:1.05,variant:SA.frameVariant});
-    if(mode!=="samping")placeOpening(SA.windowSide,6.05,1.78,F+4.4,Math.PI/2,
+    placeOpening(SA.windowSide,6.05,1.78,F+4.4,Math.PI/2,
       {w:1.05,h:1.05,variant:SA.frameVariant});
     [1.6,4.4].forEach(function(x){
       placeOpening(SA.windowSide,x,1.78,F+6.05,0,
@@ -322,7 +305,7 @@ function initThree(d,mode,root){
       ubox(6.7,0.5,0.14,roofMat,3,roofY+0.95,F+6.25,roofGroup);
     }
   }
-  units.forEach(buildUnit);
+  buildUnit();
 
   var controls=null;
   {
@@ -333,26 +316,11 @@ function initThree(d,mode,root){
     controls.target.set(0,1.1,0);
   }
   var camX=d.carport==="kiri"?-7.5:7.5;
-  var views;
-  if(mode==="samping"){
-    views={
-      fasad:{pos:[-11,8.5,22],target:[0,1.2,-0.6],roof:true,front:true},
-      interior:{pos:[-12,17,16],target:[0,0.4,-1],roof:false,front:false},
-      atas:{pos:[0.01,29,6],target:[0,0,-0.8],roof:false,front:false}
-    };
-  }else if(mode==="depanbelakang"){
-    views={
-      fasad:{pos:[-11,10,23],target:[0,1.2,-2],roof:true,front:true},
-      interior:{pos:[-12,19,15],target:[0,0.4,-2.5],roof:false,front:false},
-      atas:{pos:[0.01,34,7],target:[0,0,-1],roof:false,front:false}
-    };
-  }else{
-    views={
-      fasad:{pos:[camX,5.8,14.5],target:[0,1.2,-0.6],roof:true,front:true},
-      interior:{pos:[camX*0.85,12,11],target:[0,0.4,-1.2],roof:false,front:false},
-      atas:{pos:[0.01,21,4.5],target:[0,0,-0.8],roof:false,front:false}
-    };
-  }
+  var views={
+    fasad:{pos:[camX,5.8,14.5],target:[0,1.2,-0.6],roof:true,front:true},
+    interior:{pos:[camX*0.85,12,11],target:[0,0.4,-1.2],roof:false,front:false},
+    atas:{pos:[0.01,21,4.5],target:[0,0,-0.8],roof:false,front:false}
+  };
   var state={roof:true,front:true,furniture:true,doorOpen:0};
   function applyState(){
     roofGroups.forEach(function(rg){rg.visible=state.roof;});
