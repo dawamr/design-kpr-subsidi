@@ -31,7 +31,9 @@ for (const d of DESIGNS.filter((d) => d.lantai)) d.lantai.forEach((L) => {
   });
   test(`${nama}: ruang ayun di kedua sisi pintu bebas perabot`, () => {
     for (const b of L.bukaan.filter((b) => b.jenis.startsWith("pintu"))) {
-      const [a, z] = [b.pos - b.lebar / 2, b.pos + b.lebar / 2], [c, e] = [b.di - b.lebar, b.di + b.lebar];
+      /* pintu geser tidak berayun: cukup ruang untuk berdiri di depannya */
+      const dalam = b.aset === "pintu-geser" ? 0.35 : b.lebar;
+      const [a, z] = [b.pos - b.lebar / 2, b.pos + b.lebar / 2], [c, e] = [b.di - dalam, b.di + dalam];
       const zona = b.datar ? { x0: a, x1: z, y0: c, y1: e } : { x0: c, x1: e, y0: a, y1: z };
       for (const p of L.perabot) if (p.aset !== "karpet") assert.ok(!kena(zona, tapak(p)), `${p.aset} ${p.x},${p.y} menghalangi pintu ${b.di},${b.pos}`);
     }

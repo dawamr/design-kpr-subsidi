@@ -4,7 +4,7 @@ import { esc, fmt } from "../format.js";
 import { designUrl } from "../url.js";
 import { ROOM_STYLE } from "../data/ruang.js";
 import { setAssetOpen, styleAssets } from "../aset-3d/index.js";
-import { pasangAset, TINGGI_BUKAAN, SUDUT } from "./aset.js";
+import { pasangAset, idBukaan, TINGGI_BUKAAN, SUDUT } from "./aset.js";
 import { buatPanggung } from "./panggung.js";
 import { bahan, kotak, dinding, lingkungan } from "./bangun.js";
 import { garisDinding } from "./geometri.js";
@@ -68,9 +68,8 @@ function isi(d, root, { views, pintuUtama, hias }) {
     const muka = b.datar && b.di === 0;
     const x = b.datar ? b.pos : b.di, z = F + (b.datar ? b.di : b.pos);
     const putar = b.datar ? (muka ? Math.PI : 0) : (b.di === 0 ? -Math.PI / 2 : b.di === d.bangunan[0] ? Math.PI / 2 : -Math.PI / 2);
-    const id = b.jenis === "pintu-utama" ? pintuUtama ?? SA.door : b.jenis === "pintu" ? SA.innerDoor :
-      b.jenis === "pintu-km" ? SA.bathDoor : b.jenis === "ventilasi" ? "roster" : SA.window;
-    const a = pasangAset(muka ? depanPenuh : isiRumah, id, x, LANTAI + bawah + tinggi / 2, z, putar,
+    const id = b.aset ?? idBukaan(b.jenis, SA, pintuUtama); /* b.aset/b.balik: pintu khusus di desain */
+    const a = pasangAset(muka ? depanPenuh : isiRumah, id, x, LANTAI + bawah + tinggi / 2, z, putar + (b.balik ? Math.PI : 0),
       { w: b.lebar, h: tinggi, variant: id === SA.window ? SA.frameVariant : SA.variant });
     if (b.jenis.startsWith("pintu")) pintu.push(a);
   }
