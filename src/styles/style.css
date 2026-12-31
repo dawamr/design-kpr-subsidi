@@ -255,3 +255,4 @@ html[data-mode="samping"] [data-m="samping"],
 html[data-mode="depanbelakang"] [data-m="depanbelakang"]{display:contents}
 
 .card[hidden],.grid[hidden]{display:none}
+[data-panel][hidden]{display:none}
