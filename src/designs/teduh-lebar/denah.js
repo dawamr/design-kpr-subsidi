@@ -3,7 +3,7 @@ import { designUrl } from "../../lib/url.js";
 import { ROOM_STYLE } from "../../lib/data/ruang.js";
 import { toast } from "../../lib/client/toast.js";
 import { ruang, label, dimensi } from "../../lib/studio/svg.js";
-import { garisDinding, potongDinding } from "../../lib/studio/geometri.js";
+import { dindingSVG } from "../../lib/studio/dinding-svg.js";
 
 const BASE = import.meta.env.BASE_URL;
 const ISI = { taman: "#b9d6a4", teras: "#e9dcc3", carport: "#d8d2c4", belakang: "#c4dcb0" };
@@ -33,28 +33,7 @@ function denahSVG(d, state) {
     out += "</g>";
   }
 
-  /* dinding dan bukaan */
-  out += '<g pointer-events="none" stroke-linecap="square">';
-  for (const g of garisDinding(rooms)) {
-    const lubang = d.bukaan.filter((b) => b.datar === g.datar && b.di === g.di && b.pos > g.dari && b.pos < g.ke);
-    const potong = potongDinding(g.ke - g.dari, 3, lubang.map((b) => ({ pos: b.pos - g.dari, lebar: b.lebar, bawah: 0, tinggi: 3 })));
-    for (const p of potong) {
-      const a = g.dari + p.u0, b = g.dari + p.u1;
-      out += g.datar
-        ? `<line x1="${a}" y1="${Y(g.di)}" x2="${b}" y2="${Y(g.di)}" stroke="#3d382c" stroke-width="0.12"/>`
-        : `<line x1="${g.di}" y1="${Y(a)}" x2="${g.di}" y2="${Y(b)}" stroke="#3d382c" stroke-width="0.12"/>`;
-    }
-  }
-  for (const b of d.bukaan) {
-    if (b.jenis === "lubang") continue;
-    const a = b.pos - b.lebar / 2, z = b.pos + b.lebar / 2;
-    const garis = (dx, warna, tebal) => b.datar
-      ? `<line x1="${a}" y1="${Y(b.di) + dx}" x2="${z}" y2="${Y(b.di) + dx}" stroke="${warna}" stroke-width="${tebal}"/>`
-      : `<line x1="${b.di + dx}" y1="${Y(a)}" x2="${b.di + dx}" y2="${Y(z)}" stroke="${warna}" stroke-width="${tebal}"/>`;
-    if (b.jenis.startsWith("pintu")) out += garis(0, "#b08954", 0.07);
-    else out += garis(-0.05, "#3f7a94", 0.035) + garis(0.05, "#3f7a94", 0.035);
-  }
-  out += "</g>";
+  out += dindingSVG(rooms, d.bukaan, Y);
 
   rooms.forEach((r, i) => {
     out += label({ ...kotak(r), teks: r.name, sub: state.dims ? `${fmt(r.w)}×${fmt(r.d)} m` : "" });

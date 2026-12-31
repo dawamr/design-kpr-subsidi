@@ -2,7 +2,8 @@ import * as THREE from "three";
 import { esc, fmt } from "../../lib/format.js";
 import { designUrl } from "../../lib/url.js";
 import { ROOM_STYLE } from "../../lib/data/ruang.js";
-import { createAsset, setAssetOpen, styleAssets } from "../../lib/aset-3d/index.js";
+import { setAssetOpen, styleAssets } from "../../lib/aset-3d/index.js";
+import { pasangAset, TINGGI_BUKAAN, SUDUT } from "../../lib/studio/aset.js";
 import { buatPanggung } from "../../lib/studio/panggung.js";
 import { bahan, kotak, dinding } from "../../lib/studio/bangun.js";
 import { garisDinding } from "../../lib/studio/geometri.js";
@@ -10,10 +11,6 @@ import { luasBangunan } from "../../lib/rumah.js";
 
 const BASE = import.meta.env.BASE_URL;
 const TINGGI = 2.9, SEKAT = 1.15, POTONG = 0.85, LANTAI = 0.22;
-const BUKAAN = {
-  "pintu-utama": [0, 2.15], pintu: [0, 2.05], "pintu-km": [0, 2], jendela: [0.9, 1.2], ventilasi: [1.7, 0.5], lubang: [0, TINGGI],
-};
-const SUDUT = { depan: 0, belakang: Math.PI, kiri: Math.PI / 2, kanan: -Math.PI / 2 };
 const VIEWS = {
   fasad: { pos: [6, 4.6, 16.5], target: [0, 1.6, 0], atap: true, depan: true },
   interior: { pos: [4, 11, 11], target: [0, 0.4, -0.5], atap: false, depan: false },
@@ -72,7 +69,7 @@ function isi(d, root) {
     const muka = g.datar && g.di === 0;
     const titik = (u) => (g.datar ? [u, F + g.di] : [g.di, F + u]);
     const bukaan = d.bukaan.filter((b) => b.datar === g.datar && b.di === g.di && b.pos > g.dari && b.pos < g.ke)
-      .map((b) => ({ pos: b.pos - g.dari, lebar: b.lebar, bawah: BUKAAN[b.jenis][0], tinggi: BUKAAN[b.jenis][1] }));
+      .map((b) => ({ pos: b.pos - g.dari, lebar: b.lebar, bawah: TINGGI_BUKAAN[b.jenis][0], tinggi: TINGGI_BUKAAN[b.jenis][1] }));
     const dasar = { dari: titik(g.dari), ke: titik(g.ke), warna: luar ? tembok : sekat, bukaan };
     dinding(muka ? depanPenuh : isiRumah, { ...dasar, tinggi: luar ? TINGGI : SEKAT });
     if (muka) dinding(depanPotong, { ...dasar, tinggi: POTONG });
@@ -80,34 +77,27 @@ function isi(d, root) {
 
   /* aset: pintu, jendela, perabot */
   const SA = styleAssets({ style: d.gayaAset });
-  function pasang(parent, id, x, y, z, putar, opsi) {
-    const a = createAsset(id, opsi);
-    a.position.set(x, y, z);
-    a.rotation.y = putar;
-    parent.add(a);
-    return a;
-  }
   for (const b of d.bukaan) {
     if (b.jenis === "lubang") continue;
-    const [bawah, tinggi] = BUKAAN[b.jenis];
+    const [bawah, tinggi] = TINGGI_BUKAAN[b.jenis];
     const muka = b.datar && b.di === 0;
     const x = b.datar ? b.pos : b.di, z = F + (b.datar ? b.di : b.pos);
     const putar = b.datar ? (muka ? Math.PI : 0) : (b.di === 0 ? -Math.PI / 2 : b.di === d.bangunan[0] ? Math.PI / 2 : -Math.PI / 2);
     const id = b.jenis === "pintu-utama" ? "pintu-kupu-tarung" : b.jenis === "pintu" ? SA.innerDoor :
       b.jenis === "pintu-km" ? SA.bathDoor : b.jenis === "ventilasi" ? "roster" : SA.window;
-    const a = pasang(muka ? depanPenuh : isiRumah, id, x, LANTAI + bawah + tinggi / 2, z, putar,
+    const a = pasangAset(muka ? depanPenuh : isiRumah, id, x, LANTAI + bawah + tinggi / 2, z, putar,
       { w: b.lebar, h: tinggi, variant: id === SA.window ? SA.frameVariant : SA.variant });
     if (b.jenis.startsWith("pintu")) pintu.push(a);
   }
   for (const p of d.perabot) {
-    const a = pasang(furn, p.aset, p.x, 0.27, F + p.y, SUDUT[p.sandar], { w: p.w, d: p.d, variant: SA.variant });
+    const a = pasangAset(furn, p.aset, p.x, 0.27, F + p.y, SUDUT[p.sandar], { w: p.w, d: p.d, variant: SA.variant });
     a.traverse((m) => { if (m.isMesh) m.castShadow = false; });
   }
 
   /* bidang roster di depan kamar utama */
   for (let kolom = 0; kolom < 2; kolom++)
     for (let baris = 0; baris < 3; baris++)
-      pasang(depanPenuh, "roster", 2.7 + kolom * 0.7, 0.75 + baris * 0.7, F - 0.1, Math.PI, { w: 0.68, h: 0.68 });
+      pasangAset(depanPenuh, "roster", 2.7 + kolom * 0.7, 0.75 + baris * 0.7, F - 0.1, Math.PI, { w: 0.68, h: 0.68 });
 
   /* area luar */
   for (const z of d.luar) {

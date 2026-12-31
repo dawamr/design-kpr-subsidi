@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { tumpang, diLuar, potongDinding, garisDinding } from "../src/lib/studio/geometri.js";
+import { anakTangga } from "../src/lib/studio/tangga.js";
 import { R } from "../src/lib/data/ruang.js";
 
 test("ruangan yang bersebelahan tidak dianggap tumpang tindih", () => {
@@ -21,4 +22,14 @@ test("garis dinding menggabungkan tepi ruangan yang berimpit", () => {
   const g = garisDinding([R("A", "living", 0, 0, 2, 2), R("B", "bath", 2, 0, 2, 2)]);
   assert.deepEqual(g.filter((s) => s.datar && s.di === 0), [{ datar: true, di: 0, dari: 0, ke: 4 }]);
   assert.equal(g.filter((s) => !s.datar && s.di === 2).length, 1);
+});
+
+test("tangga U: pijakan naik terus sampai lantai atas dan tetap di dalam kotak", () => {
+  const a = anakTangga({ x: 0, y: 0, w: 2.2, d: 2.6, tinggi: 3, jumlah: 16 });
+  assert.equal(a.length, 16);
+  a.forEach((p, i) => {
+    if (i) assert.ok(p.z > a[i - 1].z);
+    assert.ok(p.x >= 0 && p.x + p.w <= 2.2 + 1e-6 && p.y >= 0 && p.y + p.d <= 2.6 + 1e-6, JSON.stringify(p));
+  });
+  assert.equal(a.at(-1).z, 3);
 });
