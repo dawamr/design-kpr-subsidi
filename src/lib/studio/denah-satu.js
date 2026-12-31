@@ -1,9 +1,9 @@
-import { esc, fmt } from "../../lib/format.js";
-import { designUrl } from "../../lib/url.js";
-import { ROOM_STYLE } from "../../lib/data/ruang.js";
-import { toast } from "../../lib/client/toast.js";
-import { ruang, label, dimensi } from "../../lib/studio/svg.js";
-import { dindingSVG } from "../../lib/studio/dinding-svg.js";
+import { esc, fmt } from "../format.js";
+import { designUrl } from "../url.js";
+import { ROOM_STYLE } from "../data/ruang.js";
+import { toast } from "../client/toast.js";
+import { ruang, label, dimensi } from "./svg.js";
+import { dindingSVG } from "./dinding-svg.js";
 
 const BASE = import.meta.env.BASE_URL;
 const ISI = { taman: "#b9d6a4", teras: "#e9dcc3", carport: "#d8d2c4", belakang: "#c4dcb0" };
