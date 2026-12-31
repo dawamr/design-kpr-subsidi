@@ -5,6 +5,7 @@ import batuIndustrial from "./batu-industrial.js";
 import lumiSkandinavia from "./lumi-skandinavia.js";
 import larasKlasik from "./laras-klasik.js";
 import teduhLebar from "../../designs/teduh-lebar/data.js";
+import terasLangit from "../../designs/teras-langit/data.js";
 
-export const DESIGNS = [arunaMinimalis, kalaJapandi, senjaTropis, batuIndustrial, lumiSkandinavia, larasKlasik, teduhLebar];
+export const DESIGNS = [arunaMinimalis, kalaJapandi, senjaTropis, batuIndustrial, lumiSkandinavia, larasKlasik, teduhLebar, terasLangit];
 export const byId = (id) => DESIGNS.find((d) => d.id === id) ?? null;

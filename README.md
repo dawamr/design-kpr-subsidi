@@ -51,7 +51,7 @@ Tiap desain punya berkas sendiri di `src/pages/desain/`. Isi slot `tambahan` unt
 2. Daftarkan di `src/lib/data/index.js`.
 3. Buat `src/pages/desain/<id>.astro`.
 
-Gaya baru juga perlu entri di `src/lib/aset-3d/gaya.js`. Tes `tujuh desain dengan urutan tetap` di `tests/rumah.test.js` perlu ikut diperbarui.
+Gaya baru juga perlu entri di `src/lib/aset-3d/gaya.js`. Tes `delapan desain dengan urutan tetap` di `tests/rumah.test.js` perlu ikut diperbarui.
 
 ## Deploy
 

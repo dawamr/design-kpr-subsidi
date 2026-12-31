@@ -14,7 +14,7 @@ export default {
     "Ruang tamu, keluarga, dan dapur menyatu 4,4 × 6 m dengan pintu ke halaman belakang",
     "Teras tengah, bidang roster, carport di kanan, dan taman di kiri"],
   cocok: "Keluarga dengan dua anak yang menggabungkan dua kavling bersebelahan.",
-  lantai: [{ rooms: [
+  lantai: [{ nama: "Lantai 1", rooms: [
     R("Kamar Tidur Utama", "bed1", 0, 0, 4, 3.8, "Jendela ke taman depan dan samping, punya kamar mandi sendiri."),
     R("Kamar Mandi Utama", "bath", 0, 3.8, 2, 2.2, "Hanya dari kamar utama."),
     R("Ruang Kerja", "work", 2, 3.8, 2, 2.2, "Meja menghadap halaman belakang."),
@@ -24,7 +24,7 @@ export default {
     R("Kamar Tidur 3", "bed2", 8.4, 2.4, 3.6, 2.2, "Jendela samping."),
     R("Kamar Mandi", "bath", 8.4, 4.6, 2, 1.4, "Untuk kamar anak dan tamu, masuk dari dapur."),
     R("Area Cuci", "laundry", 10.4, 4.6, 1.6, 1.4, "Masuk dari halaman belakang."),
-  ] }],
+  ],
   bukaan: [
     B(true, 0, 1.2, 1.6, "jendela"), B(true, 0, 5.6, 1.3, "pintu-utama"), B(true, 0, 7.35, 1.2, "jendela"),
     B(true, 0, 10.2, 1.6, "jendela"),
@@ -55,5 +55,5 @@ export default {
     { name: "Teras", type: "teras", x: 4, y: -1.8, w: 4.4, d: 1.8, note: "Teras tengah yang menaungi pintu utama." },
     { name: "Carport", type: "carport", x: 8.4, y: -3, w: 3.6, d: 3, note: "Satu mobil atau dua motor dan sepeda." },
     { name: "Halaman Belakang", type: "belakang", x: 0, y: 6, w: 12, d: 1, note: "Jemuran dan akses area cuci." },
-  ],
+  ] }],
 };

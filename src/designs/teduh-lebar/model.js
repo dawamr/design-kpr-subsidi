@@ -61,14 +61,14 @@ function isi(d, root) {
   kotak(world, lw, 0.75, 0.1, 0xffffff, lw / 2, 0.42, ld - 0.05);
 
   /* lantai, dinding, bukaan */
-  const rooms = d.lantai[0].rooms;
+  const { rooms, bukaan: semuaBukaan, perabot, luar: areaLuar } = d.lantai[0];
   for (const r of rooms) kotak(isiRumah, r.w, 0.08, r.d, ROOM_STYLE[r.type].floor, r.x + r.w / 2, 0.19, F + r.y + r.d / 2);
   kotak(isiRumah, d.bangunan[0] + 0.14, 0.16, d.bangunan[1] + 0.14, 0xbdb6a6, d.bangunan[0] / 2, 0.08, F + d.bangunan[1] / 2);
   for (const g of garisDinding(rooms)) {
     const luar = g.datar ? g.di === 0 || g.di === d.bangunan[1] : g.di === 0 || g.di === d.bangunan[0];
     const muka = g.datar && g.di === 0;
     const titik = (u) => (g.datar ? [u, F + g.di] : [g.di, F + u]);
-    const bukaan = d.bukaan.filter((b) => b.datar === g.datar && b.di === g.di && b.pos > g.dari && b.pos < g.ke)
+    const bukaan = semuaBukaan.filter((b) => b.datar === g.datar && b.di === g.di && b.pos > g.dari && b.pos < g.ke)
       .map((b) => ({ pos: b.pos - g.dari, lebar: b.lebar, bawah: TINGGI_BUKAAN[b.jenis][0], tinggi: TINGGI_BUKAAN[b.jenis][1] }));
     const dasar = { dari: titik(g.dari), ke: titik(g.ke), warna: luar ? tembok : sekat, bukaan };
     dinding(muka ? depanPenuh : isiRumah, { ...dasar, tinggi: luar ? TINGGI : SEKAT });
@@ -77,7 +77,7 @@ function isi(d, root) {
 
   /* aset: pintu, jendela, perabot */
   const SA = styleAssets({ style: d.gayaAset });
-  for (const b of d.bukaan) {
+  for (const b of semuaBukaan) {
     if (b.jenis === "lubang") continue;
     const [bawah, tinggi] = TINGGI_BUKAAN[b.jenis];
     const muka = b.datar && b.di === 0;
@@ -89,7 +89,7 @@ function isi(d, root) {
       { w: b.lebar, h: tinggi, variant: id === SA.window ? SA.frameVariant : SA.variant });
     if (b.jenis.startsWith("pintu")) pintu.push(a);
   }
-  for (const p of d.perabot) {
+  for (const p of perabot) {
     const a = pasangAset(furn, p.aset, p.x, 0.27, F + p.y, SUDUT[p.sandar], { w: p.w, d: p.d, variant: SA.variant });
     a.traverse((m) => { if (m.isMesh) m.castShadow = false; });
   }
@@ -100,7 +100,7 @@ function isi(d, root) {
       pasangAset(depanPenuh, "roster", 2.7 + kolom * 0.7, 0.75 + baris * 0.7, F - 0.1, Math.PI, { w: 0.68, h: 0.68 });
 
   /* area luar */
-  for (const z of d.luar) {
+  for (const z of areaLuar) {
     const cz = F + z.y + z.d / 2;
     if (z.type === "carport") {
       kotak(world, z.w - 0.15, 0.09, z.d, 0xcac3b2, z.x + z.w / 2, 0.045, cz);
