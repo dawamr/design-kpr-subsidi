@@ -5,11 +5,12 @@ import { parseState } from "../url.js";
 import { getMode, setMode, syncModeLinks } from "./mode.js";
 import { toast } from "./toast.js";
 import { mount2D } from "./denah-2d.js";
+import { mount3D } from "./model-3d.js";
 
 const root = document.getElementById("desain");
 const d = byId(root.dataset.id);
 const panels = [...root.querySelectorAll("[data-panel]")];
-const mounts = { "2d": mount2D };
+const mounts = { "2d": mount2D, "3d": mount3D };
 let cleanup = null;
 
 function show() {

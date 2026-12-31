@@ -7,7 +7,7 @@ import { toast } from "./toast.js";
 
 const BASE = import.meta.env.BASE_URL;
 
-function exteriorZones(d){
+export function exteriorZones(d){
   var F=frontOffset(d), back=d.lot[1]-F-6;
   var carportW=3, gardenX=d.carport==="kiri"?3:0, carportX=d.carport==="kiri"?0:3;
   return [
@@ -56,7 +56,7 @@ function furnitureSVG(r,sx,sy,sw,sd){
   }
   return '<g pointer-events="none" opacity="0.9">'+out+'</g>';
 }
-function corridorZone(d,mode){
+export function corridorZone(d,mode){
   if(mode!=="depanbelakang")return null;
   var F=frontOffset(d);
   var x=d.carport==="kiri"?0:5;
