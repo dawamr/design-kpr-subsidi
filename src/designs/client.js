@@ -4,7 +4,11 @@ import * as teduhModel from "./teduh-lebar/model.js";
 import * as terasDenah from "./teras-langit/denah.js";
 import * as terasModel from "./teras-langit/model.js";
 
+import * as arunaModel from "./aruna-minimalis/model.js";
+import { mount2D as denahSatu } from "../lib/studio/denah-satu.js";
+
 export const KHUSUS = {
+  "aruna-minimalis": { mount2D: denahSatu, mount3D: arunaModel.mount3D },
   "teduh-lebar": { mount2D: teduhDenah.mount2D, mount3D: teduhModel.mount3D },
   "teras-langit": { mount2D: terasDenah.mount2D, mount3D: terasModel.mount3D },
 };
