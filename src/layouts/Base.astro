@@ -1,0 +1,45 @@
+---
+import "../styles/style.css";
+const { title = "Galeri Desain Rumah KPR Subsidi" } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="id" data-mode="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>{title}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script is:inline>
+  var m = new URLSearchParams(location.search).get("mode");
+  if (m === "samping" || m === "depanbelakang") document.documentElement.dataset.mode = m;
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href={base}>
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M6 10v9h12v-9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 19v-5h4v5" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      </span>
+      <span>Galeri Rumah Subsidi<small>TIPE 36 · DENAH 2D + MODEL 3D</small></span>
+    </a>
+    <nav class="topnav">
+      <a href={base}>Galeri</a>
+      <a href={base + "aset/"}>Aset 3D</a>
+      <a href={base + "panduan/"}>Panduan</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" class="wrap"><slot /></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  import { initMode } from "../lib/client/mode.js";
+  initMode();
+</script>
+</body>
+</html>

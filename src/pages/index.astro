@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+import PemilihMode from "../components/PemilihMode.astro";
+import PerMode from "../components/PerMode.astro";
+import Fasad from "../components/Fasad.astro";
+import KartuDesain from "../components/KartuDesain.astro";
+import { DESIGNS } from "../lib/data/index.js";
+import { MODES, typeLabel } from "../lib/mode.js";
+
+const base = import.meta.env.BASE_URL;
+const styles = [...new Set(DESIGNS.map((d) => d.style))];
+const featured = DESIGNS[1];
+const lotStat = { "1": ["36/60 & 36/72", "dua tipe lahan per unit", "1 Rumah"],
+  samping: ["72/120 & 72/144", "gabungan 2 unit sampingan", "Sampingan"],
+  depanbelakang: ["72/120 & 72/144", "gabungan 2 unit depan–belakang", "Depan–Belakang"] };
+const cardNote = {
+  "1": "Mode <b>1 Rumah</b>: kartu menampilkan satu unit tipe 36/60 (6×10 m) atau 36/72 (6×12 m).",
+  "samping": "Mode <b>2 Rumah Sampingan</b>: 36/60 menjadi <b>72/120</b> (lahan gabungan 12×10 m) dan 36/72 menjadi <b>72/144</b> (12×12 m). Kamar, kamar mandi, dan perkiraan renovasi di kartu adalah total kedua unit.",
+  "depanbelakang": "Mode <b>2 Rumah Depan–Belakang</b>: 36/60 menjadi <b>72/120</b> (lahan gabungan 6×20 m) dan 36/72 menjadi <b>72/144</b> (6×24 m). Kamar, kamar mandi, dan perkiraan renovasi di kartu adalah total kedua unit; unit belakang diakses lewat koridor samping."
+};
+const how = "<section class=\"section\"><div class=\"section-head\"><div><h2>Cara Memakai Galeri Ini</h2></div></div><div class=\"how\"><article><span class=\"num\">01</span><h3>Samakan tipe lahan &amp; konfigurasi</h3><p>Cek sertifikat / denah perumahan Anda: 36/60 berarti bangunan 36 m² di lahan 60 m² (umumnya 6×10 m), 36/72 di lahan 72 m² (6×12 m). Mengambil dua unit sekaligus? Pilih mode sampingan atau depan–belakang di atas — denah dan 3D akan menampilkan kedua unitnya.</p></article><article><span class=\"num\">02</span><h3>Uji denahnya di 2D</h3><p>Klik tiap ruangan untuk melihat ukuran dan luasnya. Nyalakan furnitur untuk membayangkan kasur, sofa, dan kitchen set benar-benar muat atau tidak.</p></article><article><span class=\"num\">03</span><h3>Rasakan ruangnya di 3D</h3><p>Putar modelnya, sembunyikan atap, dan potong dinding depan untuk melihat interior seperti rumah boneka (dollhouse).</p></article></div><div class=\"note\"><b>Catatan penting:</b> semua desain, denah, dan angka biaya di halaman ini adalah <b>referensi inspirasi</b> dengan label perkiraan — <b>bukan gambar kerja konstruksi</b>. Sebelum renovasi, cek aturan perumahan/pengembang dan perizinan setempat (PBG/renovasi), jangan mengubah struktur utama (kolom, balok, dinding penopang) tanpa pendampingan tenaga ahli, dan minta RAB tertulis dari tukang/kontraktor untuk angka pastinya.</div></section><footer>Galeri Desain Rumah KPR Subsidi — prototype referensi. Ilustrasi fasad, denah, dan model 3D digenerate prosedural dari satu data per desain; *estimasi renovasi adalah perkiraan kasar fasad + interior ringan di luar harga rumah, dapat berbeda menurut kota, material, dan kondisi bangunan.</footer>";
+---
+<Base>
+  <section class="hero"><div class="hero-grid"><div>
+    <span class="eyebrow">Rumah subsidi tipe 36 · 1 rumah atau 2 rumah sekaligus</span>
+    <h1>Inspirasi desain rumah subsidi, <span class="hl">lihat denahnya</span>, <span class="hl2">putar model 3D-nya</span>.</h1>
+    <p class="lede"><Fragment set:html={"Galeri referensi untuk pemilik (atau calon pemilik) rumah KPR subsidi tipe 36. Setiap desain punya denah 2D interaktif dan model 3D yang digenerate dari data ruangan yang sama — jadi yang Anda lihat di denah persis yang Anda putar di 3D. Sedang mempertimbangkan mengambil <b>2 rumah sekaligus</b>, sampingan atau depan–belakang? Pilih konfigurasinya di bawah: kartu, denah, dan model 3D semuanya ikut berubah."} /></p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#galeri">Jelajahi Galeri</a>
+      <a class="btn" href={base + "aset/"}>Katalog Aset 3D</a>
+      <a class="btn" href={base + "panduan/"}>Cara Membaca Denah</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>{DESIGNS.length} desain</b><span>6 gaya berbeda</span></div>
+      <PerMode>{(mode) => (
+        <Fragment>
+          <div><b>{lotStat[mode][0]}</b><span>{lotStat[mode][1]}</span></div>
+          <div><b>{lotStat[mode][2]}</b><span>konfigurasi terpilih</span></div>
+        </Fragment>
+      )}</PerMode>
+    </div>
+  </div>
+  <figure class="hero-art" style="margin:0">
+    <PerMode>{(mode) => (
+      <Fragment>
+        <Fasad design={featured} mode={mode} label={"Ilustrasi fasad " + featured.name} />
+        <figcaption><span><b>{featured.name}</b> · {featured.style}</span><span>Tipe {typeLabel(featured, mode)} · {MODES[mode].label}</span></figcaption>
+      </Fragment>
+    )}</PerMode>
+  </figure>
+  </div></section>
+
+  <section class="section" id="galeri">
+    <div class="section-head"><div><h2>Galeri Desain</h2>
+      <p>Pilih dulu konfigurasinya — 1 rumah, 2 rumah sampingan, atau 2 rumah depan–belakang — lalu saring berdasarkan tipe lahan per unit, gaya, dan kisaran budget renovasi. Angka di kartu mengikuti konfigurasi terpilih.</p>
+    </div></div>
+    <PemilihMode>
+      <PerMode>{(mode) => <Fragment set:html={cardNote[mode]} />}</PerMode>
+    </PemilihMode>
+
+    <div class="filters" role="search">
+      <div class="field"><label for="f-q">Cari desain</label><input id="f-q" type="search" placeholder="mis. japandi, tropis, 36/72…"></div>
+      <div class="field"><label for="f-lot">Tipe lahan per unit</label><select id="f-lot">
+        <option value="semua">Semua tipe</option><option value="36/60">36/60 (6×10 m)</option><option value="36/72">36/72 (6×12 m)</option></select></div>
+      <div class="field"><label for="f-style">Gaya desain</label><select id="f-style"><option value="semua">Semua gaya</option>
+        {styles.map((s) => <option value={s}>{s}</option>)}</select></div>
+      <div class="field"><label for="f-budget">Budget renovasi<span id="f-budget-suffix"></span>*</label><select id="f-budget">
+        <option value="semua">Semua kisaran</option><option value="hemat"></option><option value="menengah"></option><option value="premium"></option></select></div>
+    </div>
+    <p class="result-note" id="result-note"></p>
+    <div class="grid" id="grid">{DESIGNS.map((d) => <KartuDesain design={d} />)}</div>
+    <div class="empty" id="empty" hidden><b>Tidak ada desain yang cocok.</b><br>Coba longgarkan filter atau kata kuncinya.<br><br><button class="btn" id="reset-filter">Reset Filter</button></div>
+  </section>
+
+  <Fragment set:html={how} />
+</Base>
+
+<script>
+  import { legacyUrl } from "../lib/url.js";
+  const lama = legacyUrl(import.meta.env.BASE_URL, location.hash);
+  if (lama) location.replace(lama);
+  import "../lib/client/galeri.js";
+</script>

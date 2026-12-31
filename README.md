@@ -1,33 +1,59 @@
 # Galeri Desain Rumah KPR Subsidi
 
-Landing page galeri desain rumah KPR subsidi (tipe 36) untuk inspirasi dan referensi.
+Galeri desain rumah KPR subsidi (tipe 36) untuk inspirasi dan referensi, dibangun dengan Astro.
 
 ## Isi
 
-- 6 desain contoh: Minimalis, Japandi, Tropis Modern, Industrial, Skandinavia, Klasik Modern (lahan 36/60 dan 36/72), dengan filter tipe lahan, gaya, budget renovasi, dan pencarian.
-- Halaman per desain: **Overview**, **Denah 2D** (SVG interaktif — klik ruangan untuk ukuran dan luas, toggle dimensi dan furnitur), dan **Model 3D** (Three.js, gaya dollhouse, preset Fasad / Interior / Dari Atas). Denah dan model digenerate dari satu data yang sama per desain.
-- Mode **1 Rumah**, **2 Rumah Sampingan**, dan **2 Rumah Depan–Belakang** untuk skenario mengambil KPR dua rumah, lengkap dengan perhitungan gabungan lahan/bangunan dan catatan akses unit belakang.
-- Library **Aset 3D reusable**: 31 aset prosedural berparameter (kasur, jendela, pintu, dan furnitur interior lain) dengan katalog, preview 3D interaktif, dan varian warna.
+- 6 desain: Minimalis, Japandi, Tropis Modern, Industrial, Skandinavia, Klasik Modern (lahan 36/60 dan 36/72), dengan filter tipe lahan, gaya, budget renovasi, dan pencarian.
+- Halaman per desain: **Overview**, **Denah 2D** (SVG interaktif), dan **Model 3D** (Three.js). Denah dan model digenerate dari satu data yang sama.
+- Mode **1 Rumah**, **2 Rumah Sampingan**, dan **2 Rumah Depan–Belakang**.
+- Katalog **Aset 3D**: 31 aset prosedural dengan preview interaktif dan varian warna.
 
-## Struktur proyek
+## Menjalankan
 
-```text
-index.html            Kerangka halaman + urutan muat script
-css/style.css         Semua styling
-js/data-desain.js     Data desain (sumber tunggal 2D & 3D), mode 1/2 rumah, helper, fasad prosedural
-js/halaman.js         Galeri (home), panduan, detail/overview per desain
-js/denah-2d.js        Denah 2D interaktif (SVG)
-js/aset-3d.js         Library aset 3D reusable: kasur, jendela, pintu, furnitur, dapur & kamar mandi
-js/model-3d.js        Model 3D rumah (Three.js)
-js/katalog-aset.js    Halaman katalog aset 3D
-js/app.js             Router hash + klik tautan internal (dimuat terakhir)
-vendor/three.min.js   Three.js (vendored, tanpa CDN)
+Perlu Node 22.23.4 atau lebih baru.
+
+```bash
+npm install
 ```
 
-File JS adalah script klasik yang berbagi scope global, jadi **urutan muat di `index.html` penting** — jangan diacak. Menambah desain baru cukup menambah satu objek di `DESIGNS` pada `js/data-desain.js`; denah 2D dan model 3D-nya tergenerate otomatis dari daftar `rooms`.
+```bash
+npm run dev
+```
 
-## Cara menjalankan
+Lalu buka alamat yang ditampilkan, di bawah path `/design-kpr-subsidi/`. Perintah lain: `npm test`, `npm run build`, `npm run preview`.
 
-Tanpa build step. Buka `index.html` langsung di browser, atau sajikan folder ini dengan static server apa pun (mis. `python3 -m http.server`). Hanya font yang dimuat dari Google Fonts, dan halaman tetap jalan tanpa koneksi dengan font fallback.
+## Struktur
 
-Untuk GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
+```text
+src/pages/             satu berkas per halaman; desain/<id>.astro per desain
+src/layouts/           Base (topbar) dan Desain (kerangka halaman desain)
+src/components/        kartu, pemilih mode, fasad, ringkasan, denah
+src/lib/data/          satu berkas data per desain + index.js (urutan)
+src/lib/               perhitungan mode, URL, fasad SVG, teks ringkasan
+src/lib/client/        JavaScript browser: tab, denah 2D, model 3D, filter, katalog
+src/lib/aset-3d/       library aset 3D
+tests/                 tes perhitungan mode, URL, dan aset
+```
+
+## Mengkustom halaman desain
+
+Tiap desain punya berkas sendiri di `src/pages/desain/`. Isi slot `tambahan` untuk menambah seksi di bawah overview halaman itu saja:
+
+```astro
+<Desain design={d}>
+  <section slot="tambahan" class="section">Konten khusus desain ini</section>
+</Desain>
+```
+
+## Menambah desain
+
+1. Buat `src/lib/data/<id>.js` (salin salah satu yang ada).
+2. Daftarkan di `src/lib/data/index.js`.
+3. Buat `src/pages/desain/<id>.astro`.
+
+Gaya baru juga perlu entri di `src/lib/aset-3d/gaya.js`. Tes `enam desain dengan urutan tetap` di `tests/mode.test.js` perlu ikut diperbarui.
+
+## Deploy
+
+Push ke `main` menjalankan `.github/workflows/deploy.yml`. Di GitHub, Settings → Pages → Source harus diset ke **GitHub Actions**.

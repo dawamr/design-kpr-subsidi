@@ -1,0 +1,30 @@
+---
+import PerMode from "./PerMode.astro";
+import { MODES, unitCount, totalLot } from "../lib/mode.js";
+const { design: d } = Astro.props;
+const extra = {
+  "1": "",
+  samping: "Unit B dicerminkan dari Unit A sehingga fasad simetris dan keduanya berbagi dinding tengah. ",
+  depanbelakang: "Unit B berada di belakang Unit A; jalur arsir oranye adalah koridor akses ±1 m dari jalan ke Unit B — klik untuk detailnya. ",
+};
+---
+<div class="viewer-grid">
+  <div>
+    <div class="toolbar">
+      <button class="btn small" id="t-dims" aria-pressed="true">Dimensi</button>
+      <button class="btn small" id="t-furn" aria-pressed="true">Furnitur</button>
+      <button class="btn small" id="dl-svg">Unduh Denah (SVG)</button>
+    </div>
+    <div class="plan-box" id="plan-box"></div>
+    <div style="color:var(--muted);font-size:13px;line-height:1.6;margin:13px 0">
+      <PerMode>{(mode) => {
+        const t = totalLot(d, mode), c = unitCount(mode);
+        return (
+          <Fragment>Denah konfigurasi <b>{MODES[mode].label}</b>: lahan {c === 2 ? "gabungan " : ""}{t[0]}×{t[1]} m, bangunan total {36 * c} m². {extra[mode]}</Fragment>
+        );
+      }}</PerMode>
+      Klik ruangan atau area luar untuk detailnya. *Arah utara ilustratif — sesuaikan dengan arah hadap rumah Anda. Ukuran dalam meter, dinding digambar skematis.
+    </div>
+  </div>
+  <div class="panel info-card" id="room-info"></div>
+</div>

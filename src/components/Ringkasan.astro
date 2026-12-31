@@ -1,0 +1,6 @@
+---
+import PerMode from "./PerMode.astro";
+import { ringkasanHTML } from "../lib/ringkasan.js";
+const { design } = Astro.props;
+---
+<PerMode>{(mode) => <Fragment set:html={ringkasanHTML(design, mode, import.meta.env.BASE_URL)} />}</PerMode>
