@@ -23,7 +23,7 @@ const how = "<section class=\"section\"><div class=\"section-head\"><div><h2>Car
     </div>
     <div class="hero-stats">
       <div><b>{DESIGNS.length} desain</b><span>{styles.length} gaya berbeda</span></div>
-      <div><b>36/60 & 36/72</b><span>dua tipe lahan</span></div>
+      <div><b>{lots.length} tipe lahan</b><span>{lots.map(([v]) => v).join(" · ")}</span></div>
     </div>
   </div>
   <figure class="hero-art" style="margin:0">

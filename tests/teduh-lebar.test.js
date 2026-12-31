@@ -31,3 +31,25 @@ test("perabot berada di dalam bangunan", () => {
     assert.ok(p.x - w / 2 >= 0 && p.x + w / 2 <= 12 && p.y - dl / 2 >= 0 && p.y + dl / 2 <= 6, JSON.stringify(p));
   }
 });
+
+const tapak = (p) => {
+  const putar = p.sandar === "kiri" || p.sandar === "kanan";
+  const w = putar ? p.d : p.w, dl = putar ? p.w : p.d;
+  return { x0: p.x - w / 2, x1: p.x + w / 2, y0: p.y - dl / 2, y1: p.y + dl / 2 };
+};
+const kena = (a, b) => a.x0 < b.x1 - 1e-6 && b.x0 < a.x1 - 1e-6 && a.y0 < b.y1 - 1e-6 && b.y0 < a.y1 - 1e-6;
+
+test("ruang ayun di kedua sisi pintu bebas perabot", () => {
+  for (const b of d.bukaan.filter((b) => b.jenis.startsWith("pintu"))) {
+    const [a, z] = [b.pos - b.lebar / 2, b.pos + b.lebar / 2], [c, e] = [b.di - b.lebar, b.di + b.lebar];
+    const zona = b.datar ? { x0: a, x1: z, y0: c, y1: e } : { x0: c, x1: e, y0: a, y1: z };
+    for (const p of d.perabot) if (p.aset !== "karpet") assert.ok(!kena(zona, tapak(p)), `${p.aset} ${p.x},${p.y} menghalangi pintu ${b.di},${b.pos}`);
+  }
+});
+test("jendela tidak tertutup kabinet atau lemari", () => {
+  for (const b of d.bukaan.filter((b) => b.jenis === "jendela" && b.datar)) {
+    const zona = { x0: b.pos - b.lebar / 2, x1: b.pos + b.lebar / 2, y0: b.di - 0.1, y1: b.di + 0.1 };
+    for (const p of d.perabot) if (p.aset === "kitchen-set" || p.aset === "lemari-pakaian")
+      assert.ok(!kena(zona, tapak(p)), `${p.aset} ${p.x},${p.y} menutup jendela ${b.di},${b.pos}`);
+  }
+});

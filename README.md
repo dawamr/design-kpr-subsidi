@@ -4,7 +4,7 @@ Galeri desain rumah KPR subsidi (tipe 36) untuk inspirasi dan referensi, dibangu
 
 ## Isi
 
-- 6 desain: Minimalis, Japandi, Tropis Modern, Industrial, Skandinavia, Klasik Modern (lahan 36/60 dan 36/72), dengan filter tipe lahan, gaya, dan pencarian.
+- 6 desain 1 rumah: Minimalis, Japandi, Tropis Modern, Industrial, Skandinavia, Klasik Modern (lahan 36/60 dan 36/72), plus desain eksklusif Teduh Lebar (2 rumah jadi satu, 72/120) di `src/designs/`. Galeri bisa disaring menurut jumlah rumah, jumlah lantai, tipe lahan, gaya, dan kata kunci.
 - Halaman per desain: **Overview**, **Denah 2D** (SVG interaktif), dan **Model 3D** (Three.js). Denah dan model digenerate dari satu data yang sama.
 - Katalog **Aset 3D**: 31 aset prosedural dengan preview interaktif dan varian warna.
 
@@ -51,7 +51,7 @@ Tiap desain punya berkas sendiri di `src/pages/desain/`. Isi slot `tambahan` unt
 2. Daftarkan di `src/lib/data/index.js`.
 3. Buat `src/pages/desain/<id>.astro`.
 
-Gaya baru juga perlu entri di `src/lib/aset-3d/gaya.js`. Tes `enam desain dengan urutan tetap` di `tests/rumah.test.js` perlu ikut diperbarui.
+Gaya baru juga perlu entri di `src/lib/aset-3d/gaya.js`. Tes `tujuh desain dengan urutan tetap` di `tests/rumah.test.js` perlu ikut diperbarui.
 
 ## Deploy
 
