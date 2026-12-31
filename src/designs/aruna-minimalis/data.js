@@ -6,7 +6,7 @@ const P = (aset, x, y, w, d, sandar = "depan") => ({ aset, x, y, w, d, sandar })
 
 export default {
   id: "aruna-minimalis", name: "Aruna Minimalis", style: "Minimalis Modern", gayaAset: "Minimalis Modern",
-  lot: [6, 10], bangunan: [6, 6], muka: 3, roof: "limas", roofLabel: "limas",
+  lot: [6, 10], bangunan: [6, 6], muka: 3, pohon: 5.4, roof: "limas", roofLabel: "limas",
   palette: { wall: "#f5f1e8", accent: "#7d9b76", roof: "#5b4a3f", door: "#8a5a36", trim: "#ffffff" },
   tagline: "Tipe 36 tanpa lorong: ruang tamu, makan, dan dapur menyatu, semua pintu membuka ke sana.",
   desc: "Dua kamar 3×3 m di sisi kanan, ruang bersama memanjang di sisi kiri, kamar mandi dan dapur di belakang. Jendela hanya di muka dan belakang karena dinding samping menempel tetangga.",
@@ -29,13 +29,13 @@ export default {
     B(false, 3, 2.4, 0.8, "pintu"), B(false, 3, 3.55, 0.8, "pintu"),
   ],
   perabot: [
-    P("sofa", 0.48, 1.5, 1.8, 0.85, "kiri"), P("meja-tv", 2.78, 1.45, 1, 0.4, "kanan"), P("karpet", 1.6, 1.5, 1.4, 1, "kiri"),
-    P("meja-makan", 1.65, 3.5, 0.8, 0.7),
+    P("sofa", 0.48, 1.5, 1.8, 0.85, "kiri"), P("meja-tv", 2.78, 1.3, 0.8, 0.4, "kanan"), P("karpet", 1.6, 1.5, 1.4, 1, "kiri"),
+    { ...P("meja-makan", 1.2, 3.2, 0.6, 0.5, "kiri"), kursi: 2 },
     P("shower", 1.1, 5.55, 0.75, 0.8, "belakang"), P("closet-duduk", 0.35, 5.55, 0.42, 0.66, "belakang"),
-    P("wastafel-km", 1.3, 4.75, 0.45, 0.36, "kanan"),
+    P("wastafel-km", 1.3, 4.6, 0.45, 0.36, "kanan"),
     P("kitchen-set", 2.68, 5.05, 1.5, 0.6, "kanan"),
-    P("dipan-kayu", 4.95, 1.4, 1.6, 2, "kanan"), P("lemari-pakaian", 5.2, 2.7, 1.2, 0.55, "belakang"),
-    P("kasur-single", 4.95, 4.5, 0.9, 2, "kanan"), P("lemari-pakaian", 3.3, 5.4, 1, 0.55, "kiri"),
+    P("dipan-kayu", 4.95, 0.9, 1.6, 2, "kanan"), P("lemari-pakaian", 5.2, 2.7, 1.2, 0.55, "belakang"),
+    P("kasur-single", 4.95, 3.6, 0.9, 2, "kanan"), P("lemari-pakaian", 3.3, 5.4, 1, 0.55, "kiri"),
     P("meja-kerja", 5.5, 5.65, 0.9, 0.55, "belakang"),
   ],
   /* area luar; y negatif = di depan bangunan */

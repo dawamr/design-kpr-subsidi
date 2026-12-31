@@ -20,11 +20,11 @@ export function fasad(d, { label } = {}) {
     kotak(0, 0, 400, 260, `url(#${u})`) + '<circle cx="356" cy="40" r="18" fill="#f6c453" opacity=".9"/>' +
     kotak(0, 216, 400, 44, "#9db98a") +
     /* badan dua warna dan atap limas */
-    kotak(X(0), 122, 228, 96, p.wall) + kotak(X(3), 122, 114, 96, p.accent, 'opacity=".85"') +
-    `<polygon points="76,122 158,58 242,58 324,122" fill="${p.roof}"/>` + kotak(76, 119, 248, 6, p.roof) +
+    kotak(X(0), 122, 228, 96, p.wall) + [3.06, 5.34].map((m) => kotak(X(m), 122, 22.8, 96, p.accent)).join("") +
+    `<polygon points="86,122 200,58 314,122" fill="${p.roof}"/>` + kotak(X(0), 119, 228, 6, p.roof) +
     bukaan +
     /* parkir motor di kiri, taman di kanan */
     kotak(X(0), 222, 100, 24, "#c9c4b8") +
-    kotak(342, 180, 6, 40, "#7a5230") + '<circle cx="345" cy="168" r="24" fill="#5d8a4e"/><circle cx="262" cy="214" r="10" fill="#6f9d5c"/><circle cx="298" cy="214" r="12" fill="#5d8a4e"/>' +
+    `<g data-pohon="${d.pohon}">` + kotak(X(d.pohon) - 3, 180, 6, 40, "#7a5230") + `<circle cx="${X(d.pohon)}" cy="168" r="24" fill="#5d8a4e"/></g>` +
     kotak(0, 246, 400, 14, "#8b8f8a") + "</svg>";
 }

@@ -75,7 +75,7 @@ function isi(d, root, { views, pintuUtama, hias }) {
     if (b.jenis.startsWith("pintu")) pintu.push(a);
   }
   for (const p of perabot) {
-    const a = pasangAset(furn, p.aset, p.x, 0.27, F + p.y, SUDUT[p.sandar], { w: p.w, d: p.d, variant: SA.variant });
+    const a = pasangAset(furn, p.aset, p.x, 0.27, F + p.y, SUDUT[p.sandar], { w: p.w, d: p.d, kursi: p.kursi, variant: SA.variant });
     a.traverse((m) => { if (m.isMesh) m.castShadow = false; });
   }
 

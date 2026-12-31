@@ -34,10 +34,11 @@ registerAsset({id:"meja-makan",cat:"Furnitur",name:"Meja Makan + 4 Kursi",
       aBox(g,0.06,0.71,0.06,o.c.accent,p[0]*(o.w/2-0.09),0.355,p[1]*(o.d/2-0.09),0.7);});
     aCyl(g,0.09,0.06,0.16,o.c.accent,0,0.84,0,0.8,12);
     aSph(g,0.13,0x6f9d5c,0,1.0,0,1,0.85,1);
-    chair(g,-o.w/4,-o.d/2-0.32,0,o.c.accent,o.c.main);
-    chair(g, o.w/4,-o.d/2-0.32,0,o.c.accent,o.c.main);
-    chair(g,-o.w/4, o.d/2+0.32,Math.PI,o.c.accent,o.c.main);
-    chair(g, o.w/4, o.d/2+0.32,Math.PI,o.c.accent,o.c.main);
+    /* kursi: 2 = satu di tiap sisi panjang; default 4 */
+    (o.kursi===2?[0]:[-o.w/4,o.w/4]).forEach(function(x){
+      chair(g,x,-o.d/2-0.32,0,o.c.accent,o.c.main);
+      chair(g,x, o.d/2+0.32,Math.PI,o.c.accent,o.c.main);
+    });
   }});
 registerAsset({id:"meja-kerja",cat:"Furnitur",name:"Meja Kerja / Belajar + Kursi",
   size:[1.2,0.75,0.6],dims:"Meja 1,2 × 0,6 m · laci + laptop",

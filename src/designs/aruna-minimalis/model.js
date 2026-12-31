@@ -32,7 +32,7 @@ function hias(d, { world, atap, depanPenuh, F }) {
       kotak(world, z.w - 0.12, 0.08, z.d - 0.06, 0x86ad6b, cx, 0.04, cz);
     }
   }
-  pohon(world, 4.9, 1.1);
+  pohon(world, d.pohon, 1.1);
 
   /* atap limas: menjorok di muka dan belakang saja, samping menempel tetangga */
   const NAIK = 1.6, kaki = LANTAI + TINGGI, JOROK = 0.45;
